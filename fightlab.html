@@ -8,13 +8,29 @@
 <link rel="manifest" href="./manifest.webmanifest" />
 <link rel="icon" href="./favicon-64.png" />
 <title>Fight Lab</title>
-  <script type="module" crossorigin src="./assets/fightlab-n9RL0asz.js"></script>
+<style>
+html, body { background: #221826; }
+/* the cover (David 2026-11-28: "Arcade loading arena looks dumb"): nothing of the half-built alley, the pad or the bar shows until the first real frame */
+#cover { position: fixed; inset: 0; z-index: 100; background: radial-gradient(120% 70% at 50% 42%, #5a2f4d 0, #3a2338 48%, #221826 100%); display: flex; flex-direction: column; align-items: center; justify-content: center; color: #ffe9b0; font: 900 34px/1 -apple-system, system-ui, sans-serif; letter-spacing: .04em; text-align: center; transition: opacity .28s ease-out; }
+#cover.gone { opacity: 0; pointer-events: none; }
+#cover .w { position: relative; width: min(58vw, 260px); margin-top: 46px; }
+#cover .l { height: 3px; border-radius: 2px; background: #ffe9b02e; }
+#cover .p { position: absolute; bottom: 3px; left: 0; width: 34px; height: 30px; background: url(loading/pigeon-walk.png) 0 0 / 136px 30px no-repeat; animation: cvw .5s steps(4) infinite, cvm 5s linear infinite; }
+#cover .e { display: none; font: 700 15px/1.4 -apple-system, system-ui, sans-serif; letter-spacing: 0; margin-top: 22px; padding: 0 28px; }
+#cover .e a { display: inline-block; margin-top: 14px; padding: 12px 22px; border: 2px solid #d9a441; border-radius: 12px; color: #ffe9b0; text-decoration: none; }
+#cover.err .w { display: none; } #cover.err .e { display: block; }
+@keyframes cvw { to { background-position-x: -136px; } }
+@keyframes cvm { from { left: 0; } to { left: calc(100% - 34px); } }
+@media (prefers-reduced-motion: reduce) { #cover .p { animation: none; left: calc(50% - 17px); } }
+</style>
+  <script type="module" crossorigin src="./assets/fightlab-9GSzpwit.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/GLTFLoader-Bn77r2xX.js">
   <link rel="modulepreload" crossorigin href="./assets/lampmodel-DoD0kQWl.js">
-  <link rel="modulepreload" crossorigin href="./assets/lobby-twBg5WPs.js">
+  <link rel="modulepreload" crossorigin href="./assets/lobby-Dz5UoPqg.js">
   <link rel="modulepreload" crossorigin href="./assets/SkeletonUtils-BCVmgslc.js">
 </head>
 <body>
+<div id="cover"><div>Arena</div><div class="w"><div class="p"></div><div class="l"></div></div><div class="e">The arena did not load.<br><a href="./">Back to the game</a></div></div>
 <!-- Fight Lab (2026-11-28): the arena game mode for building and tuning the fights. Phase B links it from the title
      menu's Arena button (main.ts showStart) and from ?lab=fight. -->
 </body>
