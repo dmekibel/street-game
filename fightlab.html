@@ -10,6 +10,8 @@
 <title>Fight Lab</title>
 <style>
 html, body { background: #221826; }
+/* in the Home Screen app the page is the whole screen (src/fightlab/view.ts has the rest); here so the cover fills it too */
+@media (display-mode: fullscreen), (display-mode: standalone) { html, body { height: 100vh; height: var(--vh, 100vh); } body { position: relative; transform: translate(0, 0); } }
 /* the cover (David 2026-11-28: "Arcade loading arena looks dumb"): nothing of the half-built alley, the pad or the bar shows until the first real frame */
 #cover { position: fixed; inset: 0; z-index: 100; background: radial-gradient(120% 70% at 50% 42%, #5a2f4d 0, #3a2338 48%, #221826 100%); display: flex; flex-direction: column; align-items: center; justify-content: center; color: #ffe9b0; font: 900 34px/1 -apple-system, system-ui, sans-serif; letter-spacing: .04em; text-align: center; transition: opacity .28s ease-out; }
 #cover.gone { opacity: 0; pointer-events: none; }
@@ -23,10 +25,10 @@ html, body { background: #221826; }
 @keyframes cvm { from { left: 0; } to { left: calc(100% - 34px); } }
 @media (prefers-reduced-motion: reduce) { #cover .p { animation: none; left: calc(50% - 17px); } }
 </style>
-  <script type="module" crossorigin src="./assets/fightlab-u1Z-X9bG.js"></script>
+  <script type="module" crossorigin src="./assets/fightlab-DEvjydRa.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/GLTFLoader-C9-1-W02.js">
   <link rel="modulepreload" crossorigin href="./assets/lampmodel-BCr76n_j.js">
-  <link rel="modulepreload" crossorigin href="./assets/lobby-BRiAYbkA.js">
+  <link rel="modulepreload" crossorigin href="./assets/lobby-aQ_l_INm.js">
   <link rel="modulepreload" crossorigin href="./assets/SkeletonUtils-BCVmgslc.js">
 </head>
 <body>
