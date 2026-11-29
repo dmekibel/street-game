@@ -1,4 +1,4 @@
-import{at as C,ar as b,J as P,av as Q,V as k,au as H,g,h as U,P as E,aJ as G,bH as R,s as I,k as y,bt as j,z as se,bI as ie,ag as v,by as B,aF as S}from"./GLTFLoader-tQybIV5k.js";const W=typeof location<"u"&&!/[?&]art3=0\b/.test(location.search),F={uWindT:{value:0},uWind:{value:.55}},D={time:0,atmos:null,cam:null,tier:2};function le(l,t,e,a=2){D.time=l,D.atmos=t,D.cam=e,D.tier=a,F.uWindT.value=l;const i=t?t.wind:.55;F.uWind.value+=(i-F.uWind.value)*.02}function Se(l,t,e){return`
+import{at as C,ar as b,J as P,av as Q,V as k,au as H,g,h as U,P as E,aJ as G,bH as R,s as I,k as y,bt as j,z as se,bI as ie,ag as v,by as B,aF as S}from"./GLTFLoader-BWvVpZZC.js";const W=typeof location<"u"&&!/[?&]art3=0\b/.test(location.search),F={uWindT:{value:0},uWind:{value:.55}},D={time:0,atmos:null,cam:null,tier:2};function le(l,t,e,a=2){D.time=l,D.atmos=t,D.cam=e,D.tier=a,F.uWindT.value=l;const i=t?t.wind:.55;F.uWind.value+=(i-F.uWind.value)*.02}function Se(l,t,e){return`
   {
     vec3 ip = vec3(instanceMatrix[3][0], 0.0, instanceMatrix[3][2]);
     float ph = ip.x * 0.31 + ip.z * 0.17;
