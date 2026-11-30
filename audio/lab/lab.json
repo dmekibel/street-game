@@ -807,6 +807,58 @@
    "date": "2026-11-28",
    "measured": true,
    "batch": "round3"
+  },
+  {
+   "id": "fight_long_A",
+   "moment": "fight",
+   "direction": "A",
+   "influences": "David's pick danger_A3, longer and with sections",
+   "desc": "Street fight: the danger riff with drive, four sections that come back to the start.",
+   "prompt": "Street fight music, fast, nimble and gritty, 128 BPM, D minor, steady tempo throughout. Low twangy baritone electric guitar riff on D and E flat with tremolo, driving floor toms and a tight snare, walking distorted bass, hand claps, junkyard metal percussion, dark organ stabs, long feedback swells. Four equal sections of 12 bars: first the bare riff and floor tom; second the full band and drums driving hard; third a breakdown with only bass, claps and junk percussion and tense guitar harmonics; fourth the full band again with a wild bending lead guitar, whose last two bars thin out to the bare riff and floor tom so the end flows straight back into the first bar. No intro, no ending, no fade, no final hit, loops seamlessly as video game music. Tense, playful, dignified, no horror. Instrumental, no vocals, original melody.",
+   "file": "lab/fight_long_A.mp3",
+   "secs": 90,
+   "credits": 1238,
+   "date": "2026-11-30",
+   "measured": true
+  },
+  {
+   "id": "fight_S1",
+   "moment": "fight",
+   "direction": "S1",
+   "influences": "1970s kung-fu film funk",
+   "desc": "Kung-fu funk: wah guitar, congas, flute stabs.",
+   "prompt": "Kung-fu funk street fight, 112 BPM, D minor: dirty wah guitar, fat fuzz bass, crisp breakbeat drums, congas, sharp flute and brass stabs, a gong accent, clavinet. Cocky, nimble, cool, playful. Steady from the first second, no intro, no ending, loops seamlessly as video game music. Instrumental, original melody.",
+   "file": "lab/fight_S1.mp3",
+   "secs": 15,
+   "credits": 206,
+   "date": "2026-11-30",
+   "measured": true
+  },
+  {
+   "id": "fight_S2",
+   "moment": "fight",
+   "direction": "S2",
+   "influences": "90s east coast boom bap, junkyard percussion",
+   "desc": "Junkyard boom bap: trash cans, upright bass, scratches.",
+   "prompt": "Junkyard boom bap street fight, 96 BPM, D minor: hard dusty breakbeat made of trash cans, pipes and bottles, growling upright bass, vinyl scratches, a dark piano loop, muted trumpet stabs, subway rumble. Gritty, swaggering, cool. Steady from the first second, no intro, no ending, loops seamlessly as video game music. Instrumental, no vocals, original melody.",
+   "file": "lab/fight_S2.mp3",
+   "secs": 15,
+   "credits": 206,
+   "date": "2026-11-30",
+   "measured": true
+  },
+  {
+   "id": "fight_S3",
+   "moment": "fight",
+   "direction": "S3",
+   "influences": "Balkan brass over drum and bass",
+   "desc": "Drunk brass drum and bass: tuba bass, racing trumpets.",
+   "prompt": "Drunken brass drum and bass street fight, 172 BPM, D minor: racing breakbeat drums, tuba doubling a deep sub bass, wild Balkan trumpets, accordion chops, hand claps. Chaotic, funny, dangerous, very fast and nimble. Steady from the first second, no intro, no ending, loops seamlessly as video game music. Instrumental, no vocals, original melody.",
+   "file": "lab/fight_S3.mp3",
+   "secs": 15,
+   "credits": 206,
+   "date": "2026-11-30",
+   "measured": true
   }
  ]
 }
