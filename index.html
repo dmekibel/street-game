@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta name="build" content="1796062274">
+  <meta name="build" content="1796563704">
   <script>
   // Home Screen app short viewport (MISTAKES #26, v11 on David's 16 Pro Max: "this version moved everything up"). iOS can
   // report the layout viewport short by the status bar (innerHeight = screen.height - inset top) while the page owns the
@@ -50,7 +50,7 @@
           '\nvv ' + (vv ? Math.round(vv.width) + 'x' + Math.round(vv.height) + ' top ' + vv.offsetTop + ' pageTop ' + vv.pageTop + ' scale ' + vv.scale : 'none') +
           ' clientH ' + de.clientHeight + ' bodyH ' + document.body.clientHeight +
           '\nvh ' + h('100vh') + ' lvh ' + h('100lvh') + ' svh ' + h('100svh') + ' dvh ' + h('100dvh') + ' fill ' + h('-webkit-fill-available') + ' pct ' + h('100%') +
-          '\nsafe top ' + st + ' bottom ' + sb + ' standalone ' + navigator.standalone + ' mode ' + (dm || '?') +
+          '\none load ' + (window.__oneWhy || 'off') + '\nsafe top ' + st + ' bottom ' + sb + ' standalone ' + navigator.standalone + ' mode ' + (dm || '?') +
           '\n--gap ' + cs.getPropertyValue('--gap') + ' dpr ' + devicePixelRatio + ' ld.bottom ' + ldb + ' canvas.bottom ' + cvb + ' body.bottom ' + Math.round(document.body.getBoundingClientRect().bottom) + ' abs.top ' + Math.round(document.getElementById('vpabs').getBoundingClientRect().top) + ' orient ' + (screen.orientation ? screen.orientation.type : '?');
       } catch (e) { try { document.getElementById('vpdbg').textContent = 'vpdebug error ' + e; } catch (e2) {} }
     }
@@ -91,8 +91,8 @@
     } catch (e) {}
   });
   </script>
-<meta name="ver" content="v65">
-<meta name="verdate" content="30 Nov 20:11">
+<meta name="ver" content="v66">
+<meta name="verdate" content="6 Dec 15:28">
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -586,14 +586,14 @@
   }
 </style>
 <!-- UI kit (2026-11-27): one look for every screen; loaded after the inline styles so it wins. src/ui/kit.css -->
-  <script type="module" crossorigin src="./assets/main-C4mr-1Lh.js"></script>
-  <link rel="modulepreload" crossorigin href="./assets/GLTFLoader-Cpn7m1Ku.js">
-  <link rel="modulepreload" crossorigin href="./assets/lampmodel-BFc69e4l.js">
-  <link rel="modulepreload" crossorigin href="./assets/look-Djo6jdIe.js">
-  <link rel="modulepreload" crossorigin href="./assets/propmodels-BZuyBJl_.js">
-  <link rel="modulepreload" crossorigin href="./assets/fightpad-CJvWR3Ai.js">
+  <script type="module" crossorigin src="./assets/main-D0C9yVmA.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/GLTFLoader-CfcHepA1.js">
+  <link rel="modulepreload" crossorigin href="./assets/look-Ctvam4Qd.js">
+  <link rel="modulepreload" crossorigin href="./assets/lampmodel-MixT_sAK.js">
+  <link rel="modulepreload" crossorigin href="./assets/propmodels-CCK5B0Bs.js">
+  <link rel="modulepreload" crossorigin href="./assets/fightpad-aW1cDTe4.js">
   <link rel="modulepreload" crossorigin href="./assets/SkeletonUtils-BCVmgslc.js">
-  <link rel="modulepreload" crossorigin href="./assets/hero3d-D9O5qtyi.js">
+  <link rel="modulepreload" crossorigin href="./assets/hero3d-L2xF8wSF.js">
   <link rel="stylesheet" crossorigin href="./assets/main-D_sE-Qiu.css">
 </head>
 <body>
@@ -647,7 +647,7 @@ var LD = {
   var fill = $('ldfill'), pig = $('ldpig'), stat = $('ldstat'), mbEl = $('ldmb'), tip = $('ldtip'), slow = $('ldslow'), bar = fill.parentNode;
   var qs = location.search.match(/[?&]slowload(?:=(\d+))?/); // debug: ?slowload=30 holds the bar at 30% and never finishes
   var hold = qs ? Math.min(99, parseInt(qs[1] || '30', 10)) / 100 : 0;
-  var st = { target: 0, shown: 0 }, done = false, doneAt = 0, bytes = 0, seen = {}, t0 = performance.now(), last = t0, gone = false, failed = false, tipI = Math.floor(Math.random() * LD.TIPS.length);
+  var st = { target: 0, shown: 0 }, done = false, doneAt = 0, bytes = 0, apart = 0, againT = 0, css0 = document.getElementById('ldcss'), seen = {}, t0 = performance.now(), last = t0, gone = false, failed = false, tipI = Math.floor(Math.random() * LD.TIPS.length);
   function addEntry(e) { if (/\/loading\//.test(e.name) || seen[e.name + e.startTime]) return; seen[e.name + e.startTime] = 1; bytes += e.encodedBodySize || e.decodedBodySize || e.transferSize || 0; }
   function scan() { try { var l = performance.getEntriesByType('resource'); for (var i = 0; i < l.length; i++) addEntry(l[i]); } catch (e) {} }
   try { new PerformanceObserver(function (l) { var a = l.getEntries(); for (var i = 0; i < a.length; i++) addEntry(a[i]); }).observe({ type: 'resource', buffered: true }); } catch (e) { setInterval(scan, 250); }
@@ -671,9 +671,10 @@ var LD = {
     var elapsed = (now - t0) / 1000;
     var real = LD.target(bytes, LD.EXPECTED, done);
     var input = hold ? Math.min(hold, real || hold) : real;
+    if (window.__oneWait && !done) input = 0.8 * input + 0.15 * apart; // the Arena's part of the one load (src/onepage.ts)
     if (hold) input = hold; // held: the debug bar sits exactly there
     if (!done && !hold && elapsed > 2) input = Math.max(input, Math.min(0.9, elapsed * 0.004)); // a slow trickle so a quiet network never looks frozen
-    LD.step(st, input, dt, done && !hold);
+    LD.step(st, input, done ? dt * 3 : dt, done && !hold); // (all is here: the bar does not keep him waiting)
     if (quick && done) { st.shown = 1; st.finished = true; } // back from the Arena: no easing out
     var p = st.shown;
     fill.style.transform = 'scaleX(' + p.toFixed(4) + ')';
@@ -699,7 +700,7 @@ var LD = {
       if (tapCb) try { tapCb(); } catch (e) {} finish(); };
     el.addEventListener('click', go, true); window.addEventListener('keydown', go, true);
   }
-  function finish() { el.classList.add('out'); clearInterval(tipTimer); window.removeEventListener('resize', setVid); setTimeout(function () { gone = true; if (el.parentNode) el.parentNode.removeChild(el); var c = document.getElementById('ldcss'); if (c) c.parentNode.removeChild(c); }, 650); }
+  function finish() { el.classList.add('out'); clearInterval(tipTimer); window.removeEventListener('resize', setVid); setTimeout(function () { gone = true; if (againT) return; if (vid) vid.pause(); if (el.parentNode) el.parentNode.removeChild(el); var c = document.getElementById('ldcss'); if (c) c.parentNode.removeChild(c); }, 650); }
   requestAnimationFrame(function (n) { last = n; requestAnimationFrame(frame); });
   // the Arena loads fast: once the game is up and idle, its page and scripts go into the HTTP cache (built site only)
   (function () {
@@ -716,6 +717,13 @@ var LD = {
   window.__splash = {
     /** main.ts calls this once the title is built and the frame loop has been asked for; two frames later the splash can fade. */
     done: function (cb) { tapCb = cb || null; requestAnimationFrame(function () { requestAnimationFrame(function () { done = true; }); }); },
+    part: function (p) { apart = Math.max(apart, p); },
+    /** Arena tapped before it is up: this same screen again, the bar where it was, until it is (src/onepage.ts). */
+    again: function (on) {
+      if (!on) { clearInterval(againT); if (againT) { el.classList.add('out'); if (vid) vid.pause(); el.remove(); css0.remove(); } againT = 0; return; }
+      if (againT) return; st = { target: 0.8, shown: 0.8 }; if (!el.parentNode) { document.head.appendChild(css0); document.body.appendChild(el); } el.classList.remove('out', 'ready', 'quick'); stat.textContent = LD.status(0.8); if (vid) { setVid(); var q = vid.play(); if (q && q.catch) q.catch(function () {}); }
+      var tick = function () { LD.step(st, 0.8 + 0.2 * apart, 0.05, false); fill.style.transform = 'scaleX(' + st.shown.toFixed(4) + ')'; pig.style.transform = 'translate(' + Math.max(0, st.shown * bar.offsetWidth - 30).toFixed(1) + 'px,0)'; stat.textContent = LD.status(st.shown); mbEl.textContent = ''; }; tick(); againT = setInterval(tick, 50);
+    },
     fail: fail, get shown() { return st.shown; }, get bytes() { return bytes; }, get gone() { return gone; }, get done_() { return done; },
     forceSlow: function () { t0 -= 21000; }
   };

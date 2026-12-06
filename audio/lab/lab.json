@@ -859,6 +859,32 @@
    "credits": 206,
    "date": "2026-11-30",
    "measured": true
+  },
+  {
+   "id": "fight_junk_A",
+   "moment": "fight",
+   "direction": "S2",
+   "influences": "David's pick fight_S2, longer",
+   "desc": "Junkyard beat, long, five changing sections.",
+   "prompt": "Junkyard boom bap street fight, 96 BPM steady, D minor: hard dusty breakbeat made of trash cans, pipes and bottles, growling upright bass, vinyl scratches, a dark piano loop, muted trumpet stabs, subway rumble. Gritty, soulful, swaggering, cool. Clearly different sections, each 8 bars: one, bass and trash-can beat; two, piano loop joins; three, muted trumpet lead over the full beat; four, breakdown with pipes, bottles and scratches only; last, full band with a baritone sax answering the trumpet, thinning out to bass and beat so the end flows into the start. No intro, no ending, no fade, loops seamlessly as video game music. Instrumental, no vocals, original melody.",
+   "file": "lab/fight_junk_A.mp3",
+   "secs": 90,
+   "credits": 1238,
+   "date": "2026-12-01",
+   "measured": true
+  },
+  {
+   "id": "fight_junk_B",
+   "moment": "fight",
+   "direction": "S2",
+   "influences": "David's pick fight_S2, second variation",
+   "desc": "Junkyard beat, second track: organ and sax.",
+   "prompt": "Junkyard boom bap street fight, second variation, 96 BPM steady, D minor: trash-can and bottle breakbeat with a different swing, growling upright bass walking, smoky organ chords, baritone sax riffs, guitar chops, vinyl scratches. Gritty, soulful, playful, cool. Three sections: bass and cans; organ and sax lead; a drum-break solo on pipes and bottles that flows back to the start. No intro, no ending, no fade, loops seamlessly as video game music. Instrumental, no vocals, original melody.",
+   "file": "lab/fight_junk_B.mp3",
+   "secs": 50,
+   "credits": 688,
+   "date": "2026-12-01",
+   "measured": true
   }
  ]
 }
