@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta name="build" content="1796804278">
+  <meta name="build" content="1796850353">
   <script>
   // Home Screen app short viewport (MISTAKES #26, v11 on David's 16 Pro Max: "this version moved everything up"). iOS can
   // report the layout viewport short by the status bar (innerHeight = screen.height - inset top) while the page owns the
@@ -91,8 +91,8 @@
     } catch (e) {}
   });
   </script>
-<meta name="ver" content="v74">
-<meta name="verdate" content="9 Dec 10:17">
+<meta name="ver" content="v75">
+<meta name="verdate" content="9 Dec 23:05">
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -256,7 +256,6 @@
   .moveRow { display: flex; gap: 10px; }
   .round.mv { width: 64px; height: 64px; font: 800 13px system-ui; color: #3a1c08; display: flex; align-items: center; justify-content: center; }
   .round.jump { background: radial-gradient(circle at 35% 30%, #a8f0e0, #35b09a); }
-  .round.dive { background: radial-gradient(circle at 35% 30%, #ffc89a, #e8772e); }
   .moveRow { position: relative; }
   .round.mv.on { background: radial-gradient(circle at 35% 30%, #ffb0c8, #ff5c8a); }
   #stam { position: fixed; left: 50%; bottom: calc(var(--sb) + 8px); width: 120px; height: 7px; margin-left: -60px; border-radius: 4px; background: rgba(0,0,0,.35); opacity: 0; transition: opacity .3s; pointer-events: none; }
@@ -425,18 +424,12 @@
   #acts:not(.more) .act.pg:not(.moreBtn):not(.wbtn) { display: flex; } /* (beats the hide rule above: same id, one more class) */
   #acts .act.pg, #acts .act.pg.first { min-height: 38px !important; min-width: 0 !important; padding: 0 10px 0 4px !important; font-size: 14px !important; }
   #acts .act.pg .pxi, #acts .act.pg.first .pxi { width: 20px; height: 20px; }
-  /* while he feeds them (body.pgFeed, main.ts pgTick): the passer-by talk pills wait (they sat in a row over the flock),
-     and WHIMSY MAX goes small at the top instead of covering the screen */
+  /* while he feeds them (body.pgFeed, main.ts pgTick): the passer-by talk pills wait (they sat in a row over the flock) */
   body.pgFeed #talk { display: none !important; }
-  body.pgFeed #wMax { align-items: flex-start; padding-top: calc(var(--st, 0px) + 96px); }
-  body.pgFeed #wMax .word { font-size: 30px; }
-  body.pgFeed #wMax .word small { font-size: 13px; margin-top: 4px; }
-  body.pgFeed #wMax .glow, body.pgFeed #wMax .rays { opacity: .3; }
   .round { border: 3px solid var(--ink); box-shadow: inset 0 -5px 0 #0003, inset 0 0 0 2px #ffffff40, 0 4px 0 var(--ink);
     background: var(--gold); }
   .round.mv { width: 50px; height: 50px; font: 800 11px "Trebuchet MS", system-ui; color: var(--ink); background: var(--gold); }
   .round.jump { background: #4fc0b0; }
-  .round.dive { background: #f08a3c; }
   .round.mv.on { background: #ff6a96; }
   .round.wine { background: #c0306a; } .round.mix { background: #3a7bff; }
   #drinkBtn { background: #8a5cff; }
@@ -515,9 +508,7 @@
     /* a fixed order and a fixed Feed width, so Feed never moves under his thumb when a label changes (the recorder's tap
        landed on Whimsy and opened the pie): Whimsy rightmost, then Feed, then Clap / Name him, then "..." */
     #acts:has(.act.pg):not(.fight) .act.wbtn { order: -3; }
-    body.pgFeed #wMax { justify-content: flex-start; padding-left: calc(var(--sl, 0px) + 20px); padding-top: calc(var(--st, 0px) + 92px); } /* landscape: the small banner sits top-left, off him and the flock */
-    body.pgFeed #wMax .word { font-size: 24px; text-align: left; }
-    #acts:has(.act.pg):not(.fight) .act.pgFeedBtn { order: -2; min-width: 112px !important; }
+        #acts:has(.act.pg):not(.fight) .act.pgFeedBtn { order: -2; min-width: 112px !important; }
     #acts:has(.act.pg):not(.fight) .act.pg:not(.pgFeedBtn) { order: -1; }
     .act { min-height: 48px; font-size: 17px; } .act.first { min-height: 56px; }
     /* the talk tiles stand beside the button column, low, under the right thumb */
@@ -576,7 +567,8 @@
   .ctag.r-host, .ctag.r-guest { color: #fff; font-size: 13px; padding: 3px 9px; border: 2px solid #fff; box-shadow: 0 2px 0 #0009; text-shadow: 0 1px 0 #0008; }
   .ctag.r-host { background: #f07a1a; } .ctag.r-guest { background: #2f8cff; }
   .ctag.r-host::after, .ctag.r-guest::after { content: ''; position: absolute; left: 50%; bottom: -8px; margin-left: -6px; border: 6px solid transparent; border-bottom: 0; border-top-color: #fff; }
-  #coEmote { position: fixed; z-index: 30; left: calc(var(--sl) + 168px); bottom: calc(var(--sb) + 26px); width: 52px; height: 52px; border-radius: 26px; font-size: 24px; background: #1c1c1ccc; }
+  body.infight #coEmote { display: none; } /* v75: the quick-chat button sits over the fight pad's GRAB */
+  #coEmote { position: fixed; z-index: 30; left: calc(var(--sl) + 168px); bottom: calc(var(--sb) + 100px); width: 52px; height: 52px; border-radius: 26px; font-size: 24px; background: #1c1c1ccc; }
   #coWheel { position: fixed; z-index: 31; left: calc(var(--sl) + 18px); bottom: calc(var(--sb) + 92px); display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: min(300px, calc(100vw - 36px)); }
   #coWheel.hidden { display: none; }
   #coWheel { max-height: calc(100vh - 150px); overflow-y: auto; align-content: start; }
@@ -597,14 +589,14 @@
   }
 </style>
 <!-- UI kit (2026-11-27): one look for every screen; loaded after the inline styles so it wins. src/ui/kit.css -->
-  <script type="module" crossorigin src="./assets/main-Bz8G98gH.js"></script>
+  <script type="module" crossorigin src="./assets/main-ByiXJbcZ.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/GLTFLoader-pgFjEyba.js">
   <link rel="modulepreload" crossorigin href="./assets/look-Bi8Fezj0.js">
-  <link rel="modulepreload" crossorigin href="./assets/lampmodel-Dg4fW3cY.js">
-  <link rel="modulepreload" crossorigin href="./assets/propmodels-BAaP1pkv.js">
-  <link rel="modulepreload" crossorigin href="./assets/fightpad-BFDREmOF.js">
+  <link rel="modulepreload" crossorigin href="./assets/lampmodel-Bf4CAu3Q.js">
+  <link rel="modulepreload" crossorigin href="./assets/propmodels-D_Kptyqu.js">
+  <link rel="modulepreload" crossorigin href="./assets/fightpad-Cg811v6w.js">
   <link rel="modulepreload" crossorigin href="./assets/SkeletonUtils-BCVmgslc.js">
-  <link rel="modulepreload" crossorigin href="./assets/hero3d-B0caU3AI.js">
+  <link rel="modulepreload" crossorigin href="./assets/hero3d-BXs8L_7j.js">
   <link rel="stylesheet" crossorigin href="./assets/main-Ckhh-s7c.css">
 </head>
 <body>
@@ -758,7 +750,7 @@ var LD = {
 <div id="todo" class="hidden"></div>
 <div id="toast"></div>
 <div id="stick"><div id="knob"></div></div>
-<div id="thumbs"><div id="acts"></div><div id="talk"></div><div class="itemRow"><div class="round hidden ibtn" id="useBtn"></div><div class="round hidden ibtn" id="eatBtn"></div><div class="round hidden ibtn" id="drinkBtn"></div></div><div class="moveRow"><div class="round mv dive" id="diveBtn">DIVE</div><div class="round mv" id="runBtn">RUN</div><div class="round mv jump" id="jumpBtn">JUMP</div></div></div>
+<div id="thumbs"><div id="acts"></div><div id="talk"></div><div class="itemRow"><div class="round hidden ibtn" id="useBtn"></div><div class="round hidden ibtn" id="eatBtn"></div><div class="round hidden ibtn" id="drinkBtn"></div></div><div class="moveRow"><div class="round mv" id="blockBtn">BLOCK</div><div class="round mv" id="runBtn">RUN</div><div class="round mv jump" id="jumpBtn">JUMP</div></div></div>
 <div id="stam"><div id="stamFill"></div></div>
 <div id="dbg" class="hidden"></div>
 <div id="fpsBig" class="hidden"></div>
