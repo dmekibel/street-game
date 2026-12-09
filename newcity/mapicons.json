@@ -1,0 +1,367 @@
+{
+ "style": "chunky glossy white-outline stickers, 256px PNG (220px art), ref art/refs/minimap-style-ref.jpg",
+ "dir": "newcity/mapicons",
+ "pillText": "#ffffff",
+ "kinds": {
+  "liquor": {
+   "icon": "beer",
+   "label": "Liquor store",
+   "pill": "#9b6bd0",
+   "tip": "Buy drink to get high",
+   "from": [
+    "store",
+    "owl",
+    "dock",
+    "x* liquor kinds"
+   ]
+  },
+  "hotdog": {
+   "icon": "hotdog",
+   "label": "Food truck",
+   "pill": "#f08a24",
+   "tip": "Cheap hot food",
+   "from": [
+    "truck"
+   ]
+  },
+  "foodshop": {
+   "icon": "bread",
+   "label": "Food shop",
+   "pill": "#f08a24",
+   "tip": "Buy food",
+   "from": [
+    "shop2",
+    "bakery",
+    "x* corner kinds"
+   ]
+  },
+  "noodle": {
+   "icon": "noodle",
+   "label": "Noodle bar",
+   "pill": "#f08a24",
+   "tip": "Buy hot food",
+   "from": [
+    "noodle"
+   ]
+  },
+  "pizza": {
+   "icon": "pizza",
+   "label": "Pizza slice",
+   "pill": "#f08a24",
+   "tip": "Buy a slice",
+   "from": [
+    "pizza"
+   ]
+  },
+  "pawn": {
+   "icon": "coin",
+   "label": "Pawn shop",
+   "pill": "#ee6aa8",
+   "tip": "Sell and buy gear",
+   "from": [
+    "pawn"
+   ]
+  },
+  "books": {
+   "icon": "books",
+   "label": "Used books",
+   "pill": "#ee6aa8",
+   "tip": "Buy skills and jokes",
+   "from": [
+    "books"
+   ]
+  },
+  "library": {
+   "icon": "library",
+   "label": "Little library",
+   "pill": "#6dbf3f",
+   "tip": "Free books",
+   "from": [
+    "library"
+   ]
+  },
+  "recycling": {
+   "icon": "recycle",
+   "label": "Recycling",
+   "pill": "#6dbf3f",
+   "tip": "Cash in bottles",
+   "from": [
+    "bin",
+    "bin2",
+    "bin3",
+    "bin4",
+    "bin5"
+   ]
+  },
+  "bottle": {
+   "icon": "bottle",
+   "label": "Bottles",
+   "pill": "#6dbf3f",
+   "tip": "Pick up bottles",
+   "from": [
+    "BOTTLE_CANDIDATES"
+   ]
+  },
+  "dumpster": {
+   "icon": "dumpster",
+   "label": "Dumpster",
+   "pill": "#6dbf3f",
+   "tip": "Dig for food and scrap",
+   "from": [
+    "dumpster",
+    "bakeryBin"
+   ]
+  },
+  "trash": {
+   "icon": "trash",
+   "label": "Trash can",
+   "pill": "#6dbf3f",
+   "tip": "Search for scraps",
+   "from": [
+    "TRASH"
+   ]
+  },
+  "begcorner": {
+   "icon": "cup",
+   "label": "Busy corner",
+   "pill": "#f1b72a",
+   "tip": "Good place to beg",
+   "from": [
+    "corner"
+   ]
+  },
+  "bench": {
+   "icon": "bench",
+   "label": "Bench",
+   "pill": "#2fb3b0",
+   "tip": "Rest, craft",
+   "from": [
+    "bench",
+    "BENCHES"
+   ]
+  },
+  "camp": {
+   "icon": "tent",
+   "label": "Camp",
+   "pill": "#2fb3b0",
+   "tip": "Sleep here",
+   "from": [
+    "camp",
+    "alley"
+   ]
+  },
+  "shelter": {
+   "icon": "moon",
+   "label": "Sleeping spot",
+   "pill": "#2fb3b0",
+   "tip": "Sleep under cover",
+   "from": [
+    "underpass",
+    "bridge"
+   ]
+  },
+  "underpass": {
+   "icon": "stairs",
+   "label": "Underpass",
+   "pill": "#2fb3b0",
+   "tip": "Way under the road",
+   "from": [
+    "underpass"
+   ]
+  },
+  "bridge": {
+   "icon": "bridge",
+   "label": "Bridge",
+   "pill": "#2fb3b0",
+   "tip": "Under the bridge",
+   "from": [
+    "bridge"
+   ]
+  },
+  "fountain": {
+   "icon": "fountain",
+   "label": "Fountain",
+   "pill": "#4a8fd6",
+   "tip": "Wash and drink",
+   "from": [
+    "fountain"
+   ]
+  },
+  "sprinkler": {
+   "icon": "sprinkler",
+   "label": "Sprinkler",
+   "pill": "#4a8fd6",
+   "tip": "Cool off, free water",
+   "from": [
+    "sprinkler"
+   ]
+  },
+  "pigeons": {
+   "icon": "pigeon",
+   "label": "Pigeons",
+   "pill": "#4a8fd6",
+   "tip": "Feed the pigeons",
+   "from": [
+    "pigeons",
+    "pigeons2",
+    "pigeons3"
+   ]
+  },
+  "tv": {
+   "icon": "tv",
+   "label": "TV",
+   "pill": "#9b6bd0",
+   "tip": "Watch the game",
+   "from": [
+    "tvBar",
+    "tvShop"
+   ]
+  },
+  "karaoke": {
+   "icon": "mic",
+   "label": "Bar door and karaoke",
+   "pill": "#9b6bd0",
+   "tip": "Sing for money",
+   "from": [
+    "karaoke"
+   ]
+  },
+  "leaves": {
+   "icon": "leaves",
+   "label": "Leaf pile",
+   "pill": "#6dbf3f",
+   "tip": "Jump in",
+   "from": [
+    "leaves"
+   ]
+  },
+  "stash": {
+   "icon": "brick",
+   "label": "Loose brick",
+   "pill": "#f1b72a",
+   "tip": "Your hidden stash",
+   "from": [
+    "stash"
+   ]
+  },
+  "bikerack": {
+   "icon": "bike",
+   "label": "Bike rack",
+   "pill": "#4a8fd6",
+   "tip": "Ride or steal",
+   "from": [
+    "BIKE_RACKS"
+   ]
+  },
+  "door": {
+   "icon": "door",
+   "label": "Door",
+   "pill": "#4a8fd6",
+   "tip": "Hold the door",
+   "from": [
+    "DOORS"
+   ]
+  },
+  "craft": {
+   "icon": "gear",
+   "label": "Craft bench",
+   "pill": "#4a8fd6",
+   "tip": "Make things",
+   "from": [
+    "BENCHES"
+   ]
+  },
+  "stuff": {
+   "icon": "backpack",
+   "label": "Your stuff",
+   "pill": "#f1b72a",
+   "tip": "Gear you dropped",
+   "from": [
+    "ground items"
+   ]
+  },
+  "job": {
+   "icon": "cash",
+   "label": "Money job",
+   "pill": "#f1b72a",
+   "tip": "Busk or work for cash",
+   "from": [
+    "busk"
+   ]
+  },
+  "quest": {
+   "icon": "star",
+   "label": "Quest",
+   "pill": "#ee6aa8",
+   "tip": "Someone needs a favour",
+   "from": [
+    "quests"
+   ]
+  },
+  "pin": {
+   "icon": "pin_gold",
+   "label": "Your marked spot",
+   "pill": "#f1b72a",
+   "tip": "Your own pin",
+   "from": [
+    "player pin"
+   ]
+  },
+  "place": {
+   "icon": "pin_blue",
+   "label": "Place",
+   "pill": "#4a8fd6",
+   "tip": "Generic place",
+   "from": [
+    "any other"
+   ]
+  },
+  "cop": {
+   "icon": "cophat",
+   "label": "Cop",
+   "pill": "#d8453a",
+   "tip": "Stay out of sight",
+   "from": [
+    "rookie",
+    "donut",
+    "whistle cops"
+   ]
+  },
+  "heat": {
+   "icon": "siren",
+   "label": "Heat",
+   "pill": "#d8453a",
+   "tip": "Cops are chasing",
+   "from": [
+    "chase"
+   ]
+  },
+  "friend": {
+   "icon": "beanie",
+   "label": "Crew",
+   "pill": "#6dbf3f",
+   "tip": "Kobi, Zeev, Fox, Mazal, Shlomo",
+   "from": [
+    "crew"
+   ]
+  },
+  "dog": {
+   "icon": "dog",
+   "label": "Dog",
+   "pill": "#f1b72a",
+   "tip": "Your dog",
+   "from": [
+    "dog"
+   ]
+  },
+  "fight": {
+   "icon": "swords",
+   "label": "Fight",
+   "pill": "#d8453a",
+   "tip": "Rowdy street fight",
+   "from": [
+    "rowdy"
+   ]
+  }
+ }
+}

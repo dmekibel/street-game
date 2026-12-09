@@ -1,0 +1,15 @@
+{
+ "schema": "fullmap/1",
+ "image": "fullmap.webp",
+ "x0": -470,
+ "x1": 443.667,
+ "z0": -316.5,
+ "z1": 185,
+ "ppm": 3,
+ "w": 2741,
+ "h": 1505,
+ "orient": "u=(x-x0)*ppm (+x right), v=(z1-z)*ppm (north up)",
+ "source": "true ortho capture of ?city=new, 4x2 tiles, full/tiles.py + stitch.py + polish.py",
+ "made": "2026-12-08",
+ "rev": 3
+}

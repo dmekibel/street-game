@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta name="build" content="1796754435">
+  <meta name="build" content="1796804278">
   <script>
   // Home Screen app short viewport (MISTAKES #26, v11 on David's 16 Pro Max: "this version moved everything up"). iOS can
   // report the layout viewport short by the status bar (innerHeight = screen.height - inset top) while the page owns the
@@ -91,8 +91,8 @@
     } catch (e) {}
   });
   </script>
-<meta name="ver" content="v73">
-<meta name="verdate" content="8 Dec 20:27">
+<meta name="ver" content="v74">
+<meta name="verdate" content="9 Dec 10:17">
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -256,6 +256,8 @@
   .moveRow { display: flex; gap: 10px; }
   .round.mv { width: 64px; height: 64px; font: 800 13px system-ui; color: #3a1c08; display: flex; align-items: center; justify-content: center; }
   .round.jump { background: radial-gradient(circle at 35% 30%, #a8f0e0, #35b09a); }
+  .round.dive { background: radial-gradient(circle at 35% 30%, #ffc89a, #e8772e); }
+  .moveRow { position: relative; }
   .round.mv.on { background: radial-gradient(circle at 35% 30%, #ffb0c8, #ff5c8a); }
   #stam { position: fixed; left: 50%; bottom: calc(var(--sb) + 8px); width: 120px; height: 7px; margin-left: -60px; border-radius: 4px; background: rgba(0,0,0,.35); opacity: 0; transition: opacity .3s; pointer-events: none; }
   #stamFill { height: 100%; width: 100%; border-radius: 4px; background: #ffb800; }
@@ -434,6 +436,7 @@
     background: var(--gold); }
   .round.mv { width: 50px; height: 50px; font: 800 11px "Trebuchet MS", system-ui; color: var(--ink); background: var(--gold); }
   .round.jump { background: #4fc0b0; }
+  .round.dive { background: #f08a3c; }
   .round.mv.on { background: #ff6a96; }
   .round.wine { background: #c0306a; } .round.mix { background: #3a7bff; }
   #drinkBtn { background: #8a5cff; }
@@ -563,6 +566,9 @@
   #screen .charCard.on { border-color: #ffd84a; background: #4a3612f0; }
   #coopUi { display: none; }
   body.coop:not(.title) #coopUi { display: block; }
+  /* emotes.ts: the emote / chat button works solo too; the co-op tags and chip stay co-op only */
+  body:not(.coop):not(.title) #coopUi { display: block; }
+  body:not(.coop) #coopUi > .ctag, body:not(.coop) #coopUi > #coChip { display: none; }
   .ctag { position: fixed; left: 0; top: 0; z-index: 25; pointer-events: none; font: 900 11px system-ui; letter-spacing: .04em; padding: 2px 6px; border-radius: 8px;
     background: #1a1420cc; color: #ffe9b0; border: 1px solid #fff4; white-space: nowrap; }
   .ctag.partner { color: #9fdcff; }
@@ -573,6 +579,11 @@
   #coEmote { position: fixed; z-index: 30; left: calc(var(--sl) + 168px); bottom: calc(var(--sb) + 26px); width: 52px; height: 52px; border-radius: 26px; font-size: 24px; background: #1c1c1ccc; }
   #coWheel { position: fixed; z-index: 31; left: calc(var(--sl) + 18px); bottom: calc(var(--sb) + 92px); display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: min(300px, calc(100vw - 36px)); }
   #coWheel.hidden { display: none; }
+  #coWheel { max-height: calc(100vh - 150px); overflow-y: auto; align-content: start; }
+  #coWheel .cemo { min-height: 44px; font-size: 15px; text-align: center; line-height: 1.1; }
+  #coWheel .cemo.tab { background: #1c1824e6; color: #fff; border-color: #ffffff30; }
+  #coWheel .cemo.tab.on { background: #4a3612f0; border-color: #ffd84a; color: #ffd84a; }
+  #coWheel[data-tab="e"] .emoC, #coWheel[data-tab="c"] .emoE { display: none; }
   .cemo { min-height: 50px; display: flex; align-items: center; justify-content: center; padding: 0 8px; border-radius: 25px; background: #fffdf4; color: #2a1b2e;
     border: 3px solid #2a1b2e; font-weight: 800; font-size: 16px; box-shadow: 0 3px 0 #0008; }
   .cemo:active { transform: translateY(2px); }
@@ -586,15 +597,15 @@
   }
 </style>
 <!-- UI kit (2026-11-27): one look for every screen; loaded after the inline styles so it wins. src/ui/kit.css -->
-  <script type="module" crossorigin src="./assets/main-Bm4fP5pl.js"></script>
-  <link rel="modulepreload" crossorigin href="./assets/GLTFLoader-By_Zr2-o.js">
-  <link rel="modulepreload" crossorigin href="./assets/look-P5FL9SdX.js">
-  <link rel="modulepreload" crossorigin href="./assets/lampmodel-nRT2Ga-R.js">
-  <link rel="modulepreload" crossorigin href="./assets/propmodels-U8ZBbBVW.js">
-  <link rel="modulepreload" crossorigin href="./assets/fightpad-D1iLB3kE.js">
+  <script type="module" crossorigin src="./assets/main-Bz8G98gH.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/GLTFLoader-pgFjEyba.js">
+  <link rel="modulepreload" crossorigin href="./assets/look-Bi8Fezj0.js">
+  <link rel="modulepreload" crossorigin href="./assets/lampmodel-Dg4fW3cY.js">
+  <link rel="modulepreload" crossorigin href="./assets/propmodels-BAaP1pkv.js">
+  <link rel="modulepreload" crossorigin href="./assets/fightpad-BFDREmOF.js">
   <link rel="modulepreload" crossorigin href="./assets/SkeletonUtils-BCVmgslc.js">
-  <link rel="modulepreload" crossorigin href="./assets/hero3d-Bt-dX14w.js">
-  <link rel="stylesheet" crossorigin href="./assets/main-D_sE-Qiu.css">
+  <link rel="modulepreload" crossorigin href="./assets/hero3d-B0caU3AI.js">
+  <link rel="stylesheet" crossorigin href="./assets/main-Ckhh-s7c.css">
 </head>
 <body>
 <div id="ld" role="status" aria-live="polite" aria-label="Loading">
@@ -747,7 +758,7 @@ var LD = {
 <div id="todo" class="hidden"></div>
 <div id="toast"></div>
 <div id="stick"><div id="knob"></div></div>
-<div id="thumbs"><div id="acts"></div><div id="talk"></div><div class="itemRow"><div class="round hidden ibtn" id="useBtn"></div><div class="round hidden ibtn" id="eatBtn"></div><div class="round hidden ibtn" id="drinkBtn"></div></div><div class="moveRow"><div class="round mv" id="runBtn">RUN</div><div class="round mv jump" id="jumpBtn">JUMP</div></div></div>
+<div id="thumbs"><div id="acts"></div><div id="talk"></div><div class="itemRow"><div class="round hidden ibtn" id="useBtn"></div><div class="round hidden ibtn" id="eatBtn"></div><div class="round hidden ibtn" id="drinkBtn"></div></div><div class="moveRow"><div class="round mv dive" id="diveBtn">DIVE</div><div class="round mv" id="runBtn">RUN</div><div class="round mv jump" id="jumpBtn">JUMP</div></div></div>
 <div id="stam"><div id="stamFill"></div></div>
 <div id="dbg" class="hidden"></div>
 <div id="fpsBig" class="hidden"></div>
