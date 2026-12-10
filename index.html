@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta name="build" content="1796850353">
+  <meta name="build" content="1796887917">
   <script>
   // Home Screen app short viewport (MISTAKES #26, v11 on David's 16 Pro Max: "this version moved everything up"). iOS can
   // report the layout viewport short by the status bar (innerHeight = screen.height - inset top) while the page owns the
@@ -91,8 +91,8 @@
     } catch (e) {}
   });
   </script>
-<meta name="ver" content="v75">
-<meta name="verdate" content="9 Dec 23:05">
+<meta name="ver" content="v76">
+<meta name="verdate" content="10 Dec 09:31">
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -421,6 +421,7 @@
   #acts:not(.more) .act:not(:last-child):not(.moreBtn) { display: none; }
   /* ?pigeons2 (judge 2026-11-28): Feed / Clap / Name him stay top-level next to the whimsy pill, and small, so the pill
      never covers the flock and the bench */
+  #acts:not(.more) .act.wworld:not(.moreBtn) { display: flex; } /* whimsy world prompts (2026-12-10): up to three stay visible, like Ask */
   #acts:not(.more) .act.pg:not(.moreBtn):not(.wbtn) { display: flex; } /* (beats the hide rule above: same id, one more class) */
   #acts .act.pg, #acts .act.pg.first { min-height: 38px !important; min-width: 0 !important; padding: 0 10px 0 4px !important; font-size: 14px !important; }
   #acts .act.pg .pxi, #acts .act.pg.first .pxi { width: 20px; height: 20px; }
@@ -589,12 +590,12 @@
   }
 </style>
 <!-- UI kit (2026-11-27): one look for every screen; loaded after the inline styles so it wins. src/ui/kit.css -->
-  <script type="module" crossorigin src="./assets/main-ByiXJbcZ.js"></script>
+  <script type="module" crossorigin src="./assets/main-CVuRW5Tk.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/GLTFLoader-pgFjEyba.js">
   <link rel="modulepreload" crossorigin href="./assets/look-Bi8Fezj0.js">
-  <link rel="modulepreload" crossorigin href="./assets/lampmodel-Bf4CAu3Q.js">
-  <link rel="modulepreload" crossorigin href="./assets/propmodels-D_Kptyqu.js">
-  <link rel="modulepreload" crossorigin href="./assets/fightpad-Cg811v6w.js">
+  <link rel="modulepreload" crossorigin href="./assets/lampmodel-cbtHmZfp.js">
+  <link rel="modulepreload" crossorigin href="./assets/propmodels-KqIy5lFl.js">
+  <link rel="modulepreload" crossorigin href="./assets/fightpad-DMPexCWU.js">
   <link rel="modulepreload" crossorigin href="./assets/SkeletonUtils-BCVmgslc.js">
   <link rel="modulepreload" crossorigin href="./assets/hero3d-BXs8L_7j.js">
   <link rel="stylesheet" crossorigin href="./assets/main-Ckhh-s7c.css">
