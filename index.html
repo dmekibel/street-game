@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta name="build" content="1796911311">
+  <meta name="build" content="1796941630">
   <script>
   // Home Screen app short viewport (MISTAKES #26, v11 on David's 16 Pro Max: "this version moved everything up"). iOS can
   // report the layout viewport short by the status bar (innerHeight = screen.height - inset top) while the page owns the
@@ -91,8 +91,8 @@
     } catch (e) {}
   });
   </script>
-<meta name="ver" content="v85">
-<meta name="verdate" content="10 Dec 16:01">
+<meta name="ver" content="v87">
+<meta name="verdate" content="11 Dec 00:27">
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -475,6 +475,13 @@
   /* L173 (2026-11-25): the talk choices sit in the thumb zone, under the plain Ask, as labelled tiles (they used to float round his head). */
   #talk { display: flex; gap: 8px; justify-content: flex-end; }
   #talk:empty { display: none; }
+  /* talk2 (?talk2=1, opt2.png + David's arc sketch): small word pills round the right stick. Same .act.beg look as Grab/Ride, 36 px tall, 44 px hit ring. */
+  #talk2 { position: fixed; inset: 0; pointer-events: none; z-index: 30; }
+  #talk2 .act.t2 { position: fixed; pointer-events: auto; min-height: 36px !important; height: 36px; min-width: 0 !important; padding: 0 12px 0 5px !important; font-size: 15px !important; gap: 3px; touch-action: none; animation: bubblePop .22s cubic-bezier(.3, 1.6, .5, 1) both; white-space: nowrap; }
+  #talk2 .act.t2 .pxi { width: 24px; height: 24px; }
+  #talk2 .act.t2::after { content: ''; position: absolute; inset: -4px; }
+  body.talk2on #acts { visibility: hidden; }
+  .bubble.thought { font-style: italic; border-style: dashed !important; opacity: .95; }
   .tpill { position: relative; width: 66px; height: 58px; box-sizing: border-box; border-radius: 14px; border: 3px solid var(--ink); background: #f4ecd8; color: var(--ink);
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 0 2px; box-shadow: inset 0 -4px 0 #0002, 0 4px 0 var(--ink);
     animation: bubblePop .28s cubic-bezier(.3, 1.6, .5, 1) both; touch-action: manipulation; }
@@ -590,16 +597,17 @@
   }
 </style>
 <!-- UI kit (2026-11-27): one look for every screen; loaded after the inline styles so it wins. src/ui/kit.css -->
-  <script type="module" crossorigin src="./assets/main-BEYKQddX.js"></script>
-  <link rel="modulepreload" crossorigin href="./assets/GLTFLoader-CK5AZ82b.js">
-  <link rel="modulepreload" crossorigin href="./assets/look-C88MLlxs.js">
+  <script type="module" crossorigin src="./assets/main-C3s7Hdl6.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/GLTFLoader-DqhThvp6.js">
+  <link rel="modulepreload" crossorigin href="./assets/lampmodel-CSzHOcn7.js">
   <link rel="modulepreload" crossorigin href="./assets/mapkitdata-QpvPoTJs.js">
-  <link rel="modulepreload" crossorigin href="./assets/mapkitview-CN3KikJB.js">
-  <link rel="modulepreload" crossorigin href="./assets/lampmodel-CuwrJNnG.js">
-  <link rel="modulepreload" crossorigin href="./assets/propmodels-4P9hma2-.js">
-  <link rel="modulepreload" crossorigin href="./assets/navfight-DK21GEXn.js">
-  <link rel="modulepreload" crossorigin href="./assets/SkeletonUtils-BCVmgslc.js">
-  <link rel="modulepreload" crossorigin href="./assets/hero3d-Cp3c8JXT.js">
+  <link rel="modulepreload" crossorigin href="./assets/worldgrade-B1-gfDfE.js">
+  <link rel="modulepreload" crossorigin href="./assets/mapkitview-DSBrQnpp.js">
+  <link rel="modulepreload" crossorigin href="./assets/look-MWlYXDQY.js">
+  <link rel="modulepreload" crossorigin href="./assets/propmodels-BcdgeJQT.js">
+  <link rel="modulepreload" crossorigin href="./assets/camctl-B3-3n2P9.js">
+  <link rel="modulepreload" crossorigin href="./assets/navfight-DBqxh1bF.js">
+  <link rel="modulepreload" crossorigin href="./assets/hero3d-BseJOVIu.js">
   <link rel="stylesheet" crossorigin href="./assets/main-Ckhh-s7c.css">
 </head>
 <body>
@@ -623,7 +631,7 @@
 <script>
 /* LDLOGIC-START (tests/loadprog.test.ts evals this block; keep it free of DOM) */
 var LD = {
-  EXPECTED: 21e6, // bytes the first load really moves, measured 2026-11-27; the bar never trusts it past 95%
+  EXPECTED: 55330435, // bytes the first load moves: the BUILD rewrites this number from the real files (tools/mkstream.mjs firstLoadBytes), the map adds its own part (__splash.expect); this 21e6 is only the dev default. The bar never trusts it past 95%
   STATUS: [[0, 'Waking the pigeons...'], [0.18, 'Warming the bench...'], [0.36, 'Finding loose change...'], [0.55, 'Counting bottle caps...'], [0.74, 'Dusting off the avenue...'], [0.92, 'Almost open for business...']],
   TIPS: [
     'Tip: the first sip of the day is the best one.', 'Pigeons remember who feeds them.', 'Cops don\'t like running.', 'Benches are free real estate.',
@@ -724,6 +732,8 @@ var LD = {
     /** main.ts calls this once the title is built and the frame loop has been asked for; two frames later the splash can fade. */
     done: function (cb) { tapCb = cb || null; requestAnimationFrame(function () { requestAnimationFrame(function () { done = true; }); }); },
     part: function (p) { apart = Math.max(apart, p); },
+    /** The map loader knows its own download size (the streamed pack's core + the tiles round the spawn): add it to what the label and bar expect (v87, David L1591). */
+    expect: function (n) { if (n > 0) LD.EXPECTED += n; },
     /** Arena tapped before it is up: this same screen again, the bar where it was, until it is (src/onepage.ts). */
     again: function (on) {
       if (!on) { clearInterval(againT); if (againT) { el.classList.add('out'); if (vid) vid.pause(); el.remove(); css0.remove(); } againT = 0; return; }
