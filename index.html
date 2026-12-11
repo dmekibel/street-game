@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta name="build" content="1797007498">
+  <meta name="build" content="1797027568">
   <script>
   // Home Screen app short viewport (MISTAKES #26, v11 on David's 16 Pro Max: "this version moved everything up"). iOS can
   // report the layout viewport short by the status bar (innerHeight = screen.height - inset top) while the page owns the
@@ -91,8 +91,8 @@
     } catch (e) {}
   });
   </script>
-<meta name="ver" content="v88.2">
-<meta name="verdate" content="11 Dec 18:44">
+<meta name="ver" content="v88.3">
+<meta name="verdate" content="12 Dec 00:19">
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -597,7 +597,7 @@
   }
 </style>
 <!-- UI kit (2026-11-27): one look for every screen; loaded after the inline styles so it wins. src/ui/kit.css -->
-  <script type="module" crossorigin src="./assets/main-DqJYr9Nj.js"></script>
+  <script type="module" crossorigin src="./assets/main-BBr-2uvY.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/GLTFLoader-DqhThvp6.js">
   <link rel="modulepreload" crossorigin href="./assets/lampmodel-BOiY8f-h.js">
   <link rel="modulepreload" crossorigin href="./assets/mapkitdata-QpvPoTJs.js">
@@ -661,7 +661,7 @@ var LD = {
   var fill = $('ldfill'), pig = $('ldpig'), stat = $('ldstat'), mbEl = $('ldmb'), tip = $('ldtip'), slow = $('ldslow'), bar = fill.parentNode;
   var qs = location.search.match(/[?&]slowload(?:=(\d+))?/); // debug: ?slowload=30 holds the bar at 30% and never finishes
   var hold = qs ? Math.min(99, parseInt(qs[1] || '30', 10)) / 100 : 0;
-  var st = { target: 0, shown: 0 }, done = false, doneAt = 0, bytes = 0, apart = 0, againT = 0, css0 = document.getElementById('ldcss'), seen = {}, t0 = performance.now(), last = t0, gone = false, failed = false, tipI = Math.floor(Math.random() * LD.TIPS.length);
+  var st = { target: 0, shown: 0 }, done = false, doneAt = 0, bytes = 0, apart = 0, againT = 0, css0 = document.getElementById('ldcss'), seen = {}, t0 = performance.now(), last = t0, gone = false, failed = false, tipI = Math.floor(Math.random() * LD.TIPS.length), lastBytes = 0, lastMoveT = performance.now();
   function addEntry(e) { if (/\/loading\//.test(e.name) || seen[e.name + e.startTime]) return; seen[e.name + e.startTime] = 1; bytes += e.encodedBodySize || e.decodedBodySize || e.transferSize || 0; }
   function scan() { try { var l = performance.getEntriesByType('resource'); for (var i = 0; i < l.length; i++) addEntry(l[i]); } catch (e) {} }
   try { new PerformanceObserver(function (l) { var a = l.getEntries(); for (var i = 0; i < a.length; i++) addEntry(a[i]); }).observe({ type: 'resource', buffered: true }); } catch (e) { setInterval(scan, 250); }
@@ -698,7 +698,10 @@ var LD = {
     var shownBytes = hold ? hold * LD.EXPECTED : (p >= 0.999 ? tot : Math.min(bytes, tot * p));
     mbEl.textContent = LD.mb(shownBytes) + ' / ' + LD.mb(tot) + ' MB';
     if (elapsed > 20 && !done && !failed) { slow.classList.add('on'); }
-    if (elapsed > 75 && !done) fail(); // never stuck: after 75 s there is always a Try again button
+    // v88.3: the error button comes only when the bytes have STOPPED (no new byte for 30 s) or after 5 minutes. On a phone connection the
+    // honest first load takes 60-120 s; showing 'That did not load' at 75 s while the bar was still moving read as stuck (David 2026-12-11).
+    if (bytes > lastBytes) { lastBytes = bytes; lastMoveT = now; }
+    if (!done && ((now - lastMoveT) / 1000 > 30 || elapsed > 300)) fail();
     if (st.finished) { if (!doneAt) doneAt = now; if (now - doneAt > 180) return ready(); }
     requestAnimationFrame(frame);
   }
