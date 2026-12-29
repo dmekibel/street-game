@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta name="build" content="1798578833">
+  <meta name="build" content="1798580829">
   <script>
     // allin-1: ?all=1 = the switches below, added before any module reads the address (src/allin.ts)
     if (!/[?&]all=/.test(location.search)) { var u0 = new URL(location.href); u0.searchParams.set('all', '1'); history.replaceState(history.state, '', u0); } // v89 (David 2026-12-29): the new game is the default; ?all=0 = the old one
@@ -96,8 +96,8 @@
     } catch (e) {}
   });
   </script>
-<meta name="ver" content="v90">
-<meta name="verdate" content="29 Dec 23:13">
+<meta name="ver" content="v91">
+<meta name="verdate" content="29 Dec 23:47">
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -613,31 +613,31 @@
   }
 </style>
 <!-- UI kit (2026-11-27): one look for every screen; loaded after the inline styles so it wins. src/ui/kit.css -->
-  <script type="module" crossorigin src="./assets/main-B1SK5a_-.js"></script>
+  <script type="module" crossorigin src="./assets/main-CZWEwWY_.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/GLTFLoader-D8t6bDXj.js">
   <link rel="modulepreload" crossorigin href="./assets/camcut-ClJQy0MQ.js">
   <link rel="modulepreload" crossorigin href="./assets/SkeletonUtils-BCVmgslc.js">
   <link rel="modulepreload" crossorigin href="./assets/wind-DFOwMbkg.js">
   <link rel="modulepreload" crossorigin href="./assets/meshopt_decoder.module-CkuQsJa_.js">
-  <link rel="modulepreload" crossorigin href="./assets/city-CDAVFMa3.js">
-  <link rel="modulepreload" crossorigin href="./assets/rules-BYCjddnO.js">
-  <link rel="modulepreload" crossorigin href="./assets/mapkitview-BP1qRjph.js">
+  <link rel="modulepreload" crossorigin href="./assets/city-6QGwecuk.js">
+  <link rel="modulepreload" crossorigin href="./assets/rules-ClwZDV3g.js">
+  <link rel="modulepreload" crossorigin href="./assets/mapkitview-BEExfxob.js">
   <link rel="modulepreload" crossorigin href="./assets/lampmodel-BXa5fa52.js">
-  <link rel="modulepreload" crossorigin href="./assets/propmodels-D8qU9qWn.js">
+  <link rel="modulepreload" crossorigin href="./assets/propmodels-D0rWf3oh.js">
   <link rel="modulepreload" crossorigin href="./assets/camctl-CB4s99SO.js">
-  <link rel="modulepreload" crossorigin href="./assets/navfight-BJZVZzHU.js">
-  <link rel="modulepreload" crossorigin href="./assets/fight-0GRKe2rn.js">
-  <link rel="modulepreload" crossorigin href="./assets/course-BdFhHAFL.js">
+  <link rel="modulepreload" crossorigin href="./assets/navfight-D9uP2NVU.js">
+  <link rel="modulepreload" crossorigin href="./assets/fight-u9oDPJ5_.js">
+  <link rel="modulepreload" crossorigin href="./assets/course-DN_sKnrx.js">
   <link rel="modulepreload" crossorigin href="./assets/viewsize-N7h5vb3l.js">
-  <link rel="modulepreload" crossorigin href="./assets/hero3d-DAcuNPuw.js">
+  <link rel="modulepreload" crossorigin href="./assets/hero3d-HgJPYxFS.js">
   <link rel="modulepreload" crossorigin href="./assets/ctl2-BU2Wvdid.js">
   <link rel="modulepreload" crossorigin href="./assets/gesture-C4YEWxzd.js">
-  <link rel="modulepreload" crossorigin href="./assets/lean-BznS5gay.js">
-  <link rel="modulepreload" crossorigin href="./assets/items11view-CASCeUOY.js">
+  <link rel="modulepreload" crossorigin href="./assets/lean-OscYEta1.js">
+  <link rel="modulepreload" crossorigin href="./assets/items11view-LU_aEpGo.js">
   <link rel="modulepreload" crossorigin href="./assets/fightpad-CASmiJpb.js">
   <link rel="modulepreload" crossorigin href="./assets/look-_oc2bloG.js">
-  <link rel="modulepreload" crossorigin href="./assets/tunables-DUIHF8cQ.js">
-  <link rel="modulepreload" crossorigin href="./assets/sim-Bd9OUk2m.js">
+  <link rel="modulepreload" crossorigin href="./assets/tunables-D6PJgppE.js">
+  <link rel="modulepreload" crossorigin href="./assets/sim-Bl8T_IWd.js">
   <link rel="stylesheet" crossorigin href="./assets/main-CbF7nt3S.css">
 </head>
 <body>
@@ -665,7 +665,7 @@ var LD = {
   // perf-1 (David 2026-12-25: "it says out of 20 megabytes, but then it moves"): {file: bytes} of everything loaded before Play,
   // written by the BUILD from the real files (tools/mkstream.mjs bootManifest, list: tools/bootlist.json). With it the total is
   // known at the first paint and never changes, and only these files count. null = dev: the old estimate.
-  BOOT: {"assets/GLTFLoader-D8t6bDXj.js":191036,"assets/arenapad-D8K8h_WG.js":2762,"assets/b-bag-CDndxAIu.png":14479,"assets/b-chat-CtpNRXjw.png":6105,"assets/b-cycle-eWuUkGWk.png":6067,"assets/b-pause-DhTzC_b9.png":4321,"assets/camctl-CB4s99SO.js":6612,"assets/camcut-ClJQy0MQ.js":125168,"assets/cityarena-oyv7AT4I.js":1409,"assets/f-fist-Te7RMAT6.png":9975,"assets/fredoka-latin-DOQG_Jwn.woff2":29704,"assets/hero3d-DAcuNPuw.js":10261,"assets/leanclip-Cs8mzYkU.js":2488,"assets/look-_oc2bloG.js":25490,"assets/m-apple-CSFtVNaB.png":7504,"assets/m-bolt-DMRhieca.png":5855,"assets/m-bottle-Dcfl36Zj.png":6037,"assets/m-star-CLb5f0zW.png":8166,"assets/main-CbF7nt3S.css":9296,"assets/main-B1SK5a_-.js":544438,"assets/mapkitview-BP1qRjph.js":282079,"assets/meshopt_decoder.module-CkuQsJa_.js":5941,"assets/navfight-BJZVZzHU.js":81926,"assets/p-david--57_SNrK.png":27490,"assets/p-her-CVTxVhJM.png":24640,"assets/propmodels-D8qU9qWn.js":33397,"assets/realmoves-DJQM-YF_.js":9505,"assets/sun-Cg-IZHIE.png":4721,"assets/wind-DFOwMbkg.js":11189,"audio/CATALOG.json":4950,"audio/sfx/bottle_clink.mp3":7567,"audio/sfx/bottle_clink_2.mp3":8507,"audio/sfx/car_horn.mp3":15090,"audio/sfx/coin_single.mp3":8194,"audio/sfx/coins_several.mp3":10075,"audio/sfx/coins_several_2.mp3":4746,"audio/sfx/fall_thud.mp3":7567,"audio/sfx/footstep_pavement_1.mp3":3805,"audio/sfx/footstep_pavement_2.mp3":4119,"audio/sfx/footstep_pavement_3.mp3":3805,"audio/sfx/footstep_pavement_4.mp3":4119,"audio/sfx/gulp_2.mp3":8507,"audio/sfx/police_whistle.mp3":15090,"audio/ui/emote_pop_soft.mp3":1924,"audio/ui/ui_error.mp3":1924,"audio/ui/ui_tap.mp3":984,"corner/lut-night.png":29503,"manifest.webmanifest":269,"mapkit/atlas_cd4f44a8.jpg":17212,"mapkit/atlas_city.jpg":730229,"mapkit/atlas_land.jpg":202336,"mapkit/atlas_nature.webp":532816,"mapkit/cart_sheet.webp":142276,"mapkit/ground_nor.bin":2299604,"mapkit/page/contact.webp":255524,"mapkit/page/ground.webp":303440,"mapkit/page/ground4.webp":435150,"mapkit/page/ground_gloss.webp":302256,"mapkit/page/ground_wet.webp":298170,"mapkit/page/kerbdir.webp":7764,"mapkit/page/lawn.bin":262144,"mapkit/page/mask.webp":292108,"mapkit/page/noise.webp":421076,"mapkit/page/pave4.jpg":223561,"mapkit/page/place.webp":52278,"mapkit/page/sky_clear.jpg":149053,"mapkit/page/sky_golden.jpg":118376,"mapkit/page/sky_night.jpg":74431,"mapkit/page/skyb_clear.png":4259,"mapkit/page/skyb_golden.png":3940,"mapkit/page/skyb_night.png":3084,"mapkit/page/sunmask.webp":489256,"mapkit/page/trim.webp":1347258,"mapkit/tree2.jpg":38104,"models/cast/index.json":421,"models/city-kit-roads/Textures/colormap.png":11428,"models/city-kit-roads/dumpster.glb":24400,"models/items/beer.glb":64464,"models/items/index.json":298,"models/items/wine.glb":69656,"models/players/david.glb":3800628,"models/players/index.json":163,"models/players/moveclips.json":15631,"models/props/duck.glb":75484,"models/props/scooter-tripo.glb":218744,"models/trees/elm-1204-bright.glb":810552,"newcity-light/look2/lut-day.png":31955,"newcity-light/lut-day.png":31885,"newcity-light/lut-dusk.png":31199,"newcity-light/lut-night.png":29862,"newcity/art/ground/ground_scatter.json":31320,"newcity/mapicons.json":1588,"newcity/mapicons/beer.webp":42952,"newcity/mapicons/bench.webp":43938,"newcity/mapicons/bread.webp":40944,"newcity/mapicons/cash.webp":44076,"newcity/mapicons/cophat.webp":45852,"newcity/mapicons/cup.webp":40460,"newcity/mapicons/dumpster.webp":43242,"newcity/mapicons/hotdog.webp":43098,"newcity/mapicons/noodle.webp":48088,"newcity/mapicons/pin_gold.webp":37382,"newcity/mapicons/pizza.webp":43242,"newcity/mapicons/recycle.webp":36230,"newcity/mapicons/star.webp":33346,"mapkit/s/s.json":159358,"mapkit/s/core.bin.gz":1141193,"mapkit/s/g10.bin.gz":307400,"mapkit/s/g12.bin.gz":433635,"mapkit/s/g13.bin.gz":235768,"mapkit/s/g15.bin.gz":250771,"mapkit/s/m41.bin.gz":490645,"mapkit/s/m42.bin.gz":756621,"mapkit/s/m43.bin.gz":743415,"mapkit/s/t136.bin.gz":203124,"mapkit/s/t137.bin.gz":370769,"mapkit/s/t153.bin.gz":544,"mapkit/s/t154.bin.gz":238988},
+  BOOT: {"assets/GLTFLoader-D8t6bDXj.js":191036,"assets/arenapad-pT8w4Anv.js":2760,"assets/b-bag-CDndxAIu.png":14479,"assets/b-chat-CtpNRXjw.png":6105,"assets/b-cycle-eWuUkGWk.png":6067,"assets/b-pause-DhTzC_b9.png":4321,"assets/camctl-CB4s99SO.js":6612,"assets/camcut-ClJQy0MQ.js":125168,"assets/cityarena-Bw8Q01Nu.js":1407,"assets/f-fist-Te7RMAT6.png":9975,"assets/fredoka-latin-DOQG_Jwn.woff2":29704,"assets/hero3d-HgJPYxFS.js":10260,"assets/leanclip-DlFVxhOP.js":2487,"assets/look-_oc2bloG.js":25490,"assets/m-apple-CSFtVNaB.png":7504,"assets/m-bolt-DMRhieca.png":5855,"assets/m-bottle-Dcfl36Zj.png":6037,"assets/m-star-CLb5f0zW.png":8166,"assets/main-CbF7nt3S.css":9296,"assets/main-CZWEwWY_.js":545668,"assets/mapkitview-BEExfxob.js":282073,"assets/meshopt_decoder.module-CkuQsJa_.js":5941,"assets/navfight-D9uP2NVU.js":81927,"assets/p-david--57_SNrK.png":27490,"assets/p-her-CVTxVhJM.png":24640,"assets/propmodels-D0rWf3oh.js":33515,"assets/realmoves-n1QY5Zei.js":9504,"assets/sun-Cg-IZHIE.png":4721,"assets/wind-DFOwMbkg.js":11189,"audio/CATALOG.json":4950,"audio/sfx/bottle_clink.mp3":7567,"audio/sfx/bottle_clink_2.mp3":8507,"audio/sfx/car_horn.mp3":15090,"audio/sfx/coin_single.mp3":8194,"audio/sfx/coins_several.mp3":10075,"audio/sfx/coins_several_2.mp3":4746,"audio/sfx/fall_thud.mp3":7567,"audio/sfx/footstep_pavement_1.mp3":3805,"audio/sfx/footstep_pavement_2.mp3":4119,"audio/sfx/footstep_pavement_3.mp3":3805,"audio/sfx/footstep_pavement_4.mp3":4119,"audio/sfx/gulp_2.mp3":8507,"audio/sfx/police_whistle.mp3":15090,"audio/ui/emote_pop_soft.mp3":1924,"audio/ui/ui_error.mp3":1924,"audio/ui/ui_tap.mp3":984,"corner/lut-night.png":29503,"manifest.webmanifest":269,"mapkit/atlas_cd4f44a8.jpg":17212,"mapkit/atlas_city.jpg":730229,"mapkit/atlas_land.jpg":202336,"mapkit/atlas_nature.webp":532816,"mapkit/cart_sheet.webp":142276,"mapkit/ground_nor.bin":2299604,"mapkit/page/contact.webp":255524,"mapkit/page/ground.webp":303440,"mapkit/page/ground4.webp":435150,"mapkit/page/ground_gloss.webp":302256,"mapkit/page/ground_wet.webp":298170,"mapkit/page/kerbdir.webp":7764,"mapkit/page/lawn.bin":262144,"mapkit/page/mask.webp":292108,"mapkit/page/noise.webp":421076,"mapkit/page/pave4.jpg":223561,"mapkit/page/place.webp":52278,"mapkit/page/sky_clear.jpg":149053,"mapkit/page/sky_golden.jpg":118376,"mapkit/page/sky_night.jpg":74431,"mapkit/page/skyb_clear.png":4259,"mapkit/page/skyb_golden.png":3940,"mapkit/page/skyb_night.png":3084,"mapkit/page/sunmask.webp":489256,"mapkit/page/trim.webp":1347258,"mapkit/tree2.jpg":38104,"models/cast/index.json":421,"models/city-kit-roads/Textures/colormap.png":11428,"models/city-kit-roads/dumpster.glb":24400,"models/items/beer.glb":64464,"models/items/index.json":298,"models/items/wine.glb":69656,"models/players/david.glb":3800628,"models/players/index.json":163,"models/players/moveclips.json":15631,"models/props/duck.glb":75484,"models/props/scooter-tripo.glb":218744,"models/trees/elm-1204-bright.glb":810552,"newcity-light/look2/lut-day.png":31955,"newcity-light/lut-day.png":31885,"newcity-light/lut-dusk.png":31199,"newcity-light/lut-night.png":29862,"newcity/art/ground/ground_scatter.json":31320,"newcity/mapicons.json":1588,"newcity/mapicons/beer.webp":42952,"newcity/mapicons/bench.webp":43938,"newcity/mapicons/bread.webp":40944,"newcity/mapicons/cash.webp":44076,"newcity/mapicons/cophat.webp":45852,"newcity/mapicons/cup.webp":40460,"newcity/mapicons/dumpster.webp":43242,"newcity/mapicons/hotdog.webp":43098,"newcity/mapicons/noodle.webp":48088,"newcity/mapicons/pin_gold.webp":37382,"newcity/mapicons/pizza.webp":43242,"newcity/mapicons/recycle.webp":36230,"newcity/mapicons/star.webp":33346,"mapkit/s/s.json":159358,"mapkit/s/core.bin.gz":1141193,"mapkit/s/g10.bin.gz":307400,"mapkit/s/g12.bin.gz":433635,"mapkit/s/g13.bin.gz":235768,"mapkit/s/g15.bin.gz":250771,"mapkit/s/m41.bin.gz":490645,"mapkit/s/m42.bin.gz":756621,"mapkit/s/m43.bin.gz":743415,"mapkit/s/t136.bin.gz":203124,"mapkit/s/t137.bin.gz":370769,"mapkit/s/t153.bin.gz":544,"mapkit/s/t154.bin.gz":238988},
   total: function (boot) { var n = 0; for (var k in boot) n += boot[k]; return n; },
   /** Bytes in hand: a listed file that has arrived (from the net or the cache) counts whole, one still coming counts its part. */
   have: function (boot, got, part) { var n = 0; for (var k in boot) n += got[k] ? boot[k] : Math.min(part[k] || 0, boot[k]); return n; },
