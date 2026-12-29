@@ -1,7 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta name="build" content="1797142691">
+  <meta name="build" content="1798550979">
+  <script>
+    // allin-1: ?all=1 = the switches below, added before any module reads the address (src/allin.ts)
+    if (!/[?&]all=/.test(location.search)) { var u0 = new URL(location.href); u0.searchParams.set('all', '1'); history.replaceState(history.state, '', u0); } // v89 (David 2026-12-29): the new game is the default; ?all=0 = the old one
+    if (/[?&]all=1(&|$)/.test(location.search)) { var u = new URL(location.href); [['city', 'new'], ['move2', '1'], ['chasetry', '1'], ['sobercam', 'fourthwall'], ['streetart', '1'], ['onefight', '1']].forEach(function (p) { if (!u.searchParams.has(p[0])) u.searchParams.set(p[0], p[1]); }); history.replaceState(history.state, '', u); }
+  </script>
   <script>
   // Home Screen app short viewport (MISTAKES #26, v11 on David's 16 Pro Max: "this version moved everything up"). iOS can
   // report the layout viewport short by the status bar (innerHeight = screen.height - inset top) while the page owns the
@@ -91,8 +96,8 @@
     } catch (e) {}
   });
   </script>
-<meta name="ver" content="v88.7">
-<meta name="verdate" content="13 Dec 08:18">
+<meta name="ver" content="v89">
+<meta name="verdate" content="29 Dec 15:29">
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -314,6 +319,9 @@
   .act.tooSober { min-height: 44px; font-size: 14px; background: #555a; border-style: dashed; }
   #minimap { position: fixed; right: calc(var(--sr) + 10px); top: calc(var(--st) + 96px); width: 92px; height: 92px; box-sizing: border-box; border-radius: 50%;
     border: 4px solid #4a5060; box-shadow: 0 0 0 3px #1a1420, 0 4px 0 3px #0005; background: #23262c; z-index: 30; touch-action: none; }
+  /* camtry-1: the test button of ?camtry=1 (camtry.ts); not part of the game */
+  #camtry { position: fixed; left: 50%; transform: translateX(-50%); top: calc(var(--st) + 96px); height: 34px; padding: 0 12px; z-index: 30; border: 1px solid #fff9; border-radius: 17px; background: #000a; color: #fff; font: 700 14px system-ui, sans-serif; touch-action: none; user-select: none; -webkit-user-select: none; }
+  #camtry[hidden], body.title #camtry, body.panel #camtry { display: none; }
   #camReset { position: fixed; left: calc(var(--sl) + 62px); top: calc(var(--st) + 252px); width: 44px; height: 44px; z-index: 30; display: flex; align-items: center; justify-content: center; border-radius: 22px; background: #0006; }
   /* Speech bubbles: a round blob with an outline that pops in. --bb is the fill. main.ts places it (src/bubbleplace.ts)
      and sets --tail, so the tail points at the head from above (default) or from the side (.left / .right). */
@@ -331,6 +339,7 @@
   .bubble.left::before { left: auto; right: -11px; margin-top: -9px; border-width: 9px 0 9px 10px; border-left-color: var(--bo); }
   .bubble.left::after { left: auto; right: -6px; margin-top: -6px; border-width: 6px 0 6px 7px; border-left-color: var(--bb); }
   .bubble.me { --bb: #e3f3ff; }
+  .bubble.say { max-width: min(200px, 52vw); font-size: 15px; line-height: 1.2; white-space: normal; } /* whimsysay-1: his remark: narrow, readable */
   .bubble .who { display: block; font: 900 10px system-ui; letter-spacing: .06em; text-transform: uppercase; color: #7a5a2a; margin-bottom: 1px; }
   /* Build A (L165, sketch U17): optional thought bubbles around his head. Tap one, or just use the plain Ask. */
   #thinks { position: fixed; inset: 0; pointer-events: none; z-index: 34; }
@@ -356,6 +365,7 @@
   .obitSmall { margin-top: 8px; font-size: 11px; color: #8a7a66; text-align: center; }
   .bubble.give { --bb: #fff2a8; }
   .bubble.mad { --bb: #ffd6d6; color: #6a0000; }
+  .bubble.shout { font-size: 20px; font-weight: 900; line-height: 1.1; max-width: 200px; } /* npctalk-1: a shout, same bubble, big letters */
   @keyframes bubblePop { from { scale: .3; opacity: 0; } to { scale: 1; } }
   @media (prefers-reduced-motion: reduce) { .bubble { animation: none; } }
   .act.line { min-height: 44px; font-size: 16px; padding: 0 14px; background: #20304acc; }
@@ -421,6 +431,7 @@
   #acts:not(.more) .act:not(:last-child):not(.moreBtn) { display: none; }
   /* ?pigeons2 (judge 2026-11-28): Feed / Clap / Name him stay top-level next to the whimsy pill, and small, so the pill
      never covers the flock and the bench */
+  #acts:not(.more) .act.beg.tutPulse { display: flex; } /* the tutorial: the Ask it points at is never folded away */
   #acts:not(.more) .act.wworld:not(.moreBtn) { display: flex; } /* whimsy world prompts (2026-12-10): up to three stay visible, like Ask */
   #acts:not(.more) .act.pg:not(.moreBtn):not(.wbtn) { display: flex; } /* (beats the hide rule above: same id, one more class) */
   #acts .act.pg, #acts .act.pg.first { min-height: 38px !important; min-width: 0 !important; padding: 0 10px 0 4px !important; font-size: 14px !important; }
@@ -449,6 +460,8 @@
   .chip { background: var(--slate); border: 2px solid var(--ink); }
   #goals { display: none; }
   body.goalsOpen #goals { display: block; background: #2a2633e0; border: 3px solid var(--ink); border-radius: 12px; padding: 6px 8px; width: max-content; }
+  body:has(#coWheel:not(.hidden)) #toast { display: none !important; } /* join-23: no toast behind the emote menu */
+  body.goalsOpen #cityhud, body.goalsOpen #coEmote { visibility: hidden !important; } /* join-21: they were drawn over the open task list */
   /* ---------- polish pass: title screen over a live dusk scene ---------- */
   body.title #hud, body.title #minimap, body.title #camReset, body.title #stick, body.title #thumbs, body.title #stam,
   body.title #toast, body.title #skipTut, body.title #bubbles, body.title #talk, body.title #todo, body.title #dbg { display: none !important; }
@@ -481,6 +494,8 @@
   #talk2 .act.t2 .pxi { width: 24px; height: 24px; }
   #talk2 .act.t2::after { content: ''; position: absolute; inset: -4px; }
   body.talk2on #acts { visibility: hidden; }
+  .meter.tutm { animation: tutMeter .9s ease-in-out infinite; } /* the tutorial: same bar, a little bigger, pulsing */
+  @keyframes tutMeter { 0%,100% { transform: scale(1.04); opacity: 1; } 50% { transform: scale(1.11); opacity: .75; } }
   .bubble.thought { font-style: italic; border-style: dashed !important; opacity: .95; }
   .tpill { position: relative; width: 66px; height: 58px; box-sizing: border-box; border-radius: 14px; border: 3px solid var(--ink); background: #f4ecd8; color: var(--ink);
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 0 2px; box-shadow: inset 0 -4px 0 #0002, 0 4px 0 var(--ink);
@@ -575,6 +590,7 @@
   .ctag.r-host, .ctag.r-guest { color: #fff; font-size: 13px; padding: 3px 9px; border: 2px solid #fff; box-shadow: 0 2px 0 #0009; text-shadow: 0 1px 0 #0008; }
   .ctag.r-host { background: #f07a1a; } .ctag.r-guest { background: #2f8cff; }
   .ctag.r-host::after, .ctag.r-guest::after { content: ''; position: absolute; left: 50%; bottom: -8px; margin-left: -6px; border: 6px solid transparent; border-bottom: 0; border-top-color: #fff; }
+  body.infight #comboHud, body.infight #wMeter { display: none !important; } /* fightsame-1: the trick card stays off a fight */
   body.infight #coEmote { display: none; } /* v75: the quick-chat button sits over the fight pad's GRAB */
   #coEmote { position: fixed; z-index: 30; left: calc(var(--sl) + 168px); bottom: calc(var(--sb) + 100px); width: 52px; height: 52px; border-radius: 26px; font-size: 24px; background: #1c1c1ccc; }
   #coWheel { position: fixed; z-index: 31; left: calc(var(--sl) + 18px); bottom: calc(var(--sb) + 92px); display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: min(300px, calc(100vw - 36px)); }
@@ -597,18 +613,32 @@
   }
 </style>
 <!-- UI kit (2026-11-27): one look for every screen; loaded after the inline styles so it wins. src/ui/kit.css -->
-  <script type="module" crossorigin src="./assets/main-DdO3348W.js"></script>
-  <link rel="modulepreload" crossorigin href="./assets/GLTFLoader-DqhThvp6.js">
-  <link rel="modulepreload" crossorigin href="./assets/lampmodel-DD8DfJ2J.js">
-  <link rel="modulepreload" crossorigin href="./assets/mapkitdata-QpvPoTJs.js">
-  <link rel="modulepreload" crossorigin href="./assets/worldgrade-B1-gfDfE.js">
-  <link rel="modulepreload" crossorigin href="./assets/mapkitview-BpgPfxsh.js">
-  <link rel="modulepreload" crossorigin href="./assets/look-5OShHnLc.js">
-  <link rel="modulepreload" crossorigin href="./assets/propmodels-CjMdDg79.js">
-  <link rel="modulepreload" crossorigin href="./assets/camctl-B3-3n2P9.js">
-  <link rel="modulepreload" crossorigin href="./assets/navfight-C1-d6vL7.js">
-  <link rel="modulepreload" crossorigin href="./assets/hero3d-BseJOVIu.js">
-  <link rel="stylesheet" crossorigin href="./assets/main-Ckhh-s7c.css">
+  <script type="module" crossorigin src="./assets/main-CRUrCOut.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/GLTFLoader-D8t6bDXj.js">
+  <link rel="modulepreload" crossorigin href="./assets/camcut-ClJQy0MQ.js">
+  <link rel="modulepreload" crossorigin href="./assets/SkeletonUtils-BCVmgslc.js">
+  <link rel="modulepreload" crossorigin href="./assets/wind-DFOwMbkg.js">
+  <link rel="modulepreload" crossorigin href="./assets/meshopt_decoder.module-CkuQsJa_.js">
+  <link rel="modulepreload" crossorigin href="./assets/city-CDAVFMa3.js">
+  <link rel="modulepreload" crossorigin href="./assets/rules-BYCjddnO.js">
+  <link rel="modulepreload" crossorigin href="./assets/mapkitview-BP1qRjph.js">
+  <link rel="modulepreload" crossorigin href="./assets/lampmodel-BXa5fa52.js">
+  <link rel="modulepreload" crossorigin href="./assets/propmodels-D8qU9qWn.js">
+  <link rel="modulepreload" crossorigin href="./assets/camctl-CB4s99SO.js">
+  <link rel="modulepreload" crossorigin href="./assets/navfight-BF5pfieH.js">
+  <link rel="modulepreload" crossorigin href="./assets/fight-B90VpXKh.js">
+  <link rel="modulepreload" crossorigin href="./assets/course-DQD6ZF62.js">
+  <link rel="modulepreload" crossorigin href="./assets/viewsize-N7h5vb3l.js">
+  <link rel="modulepreload" crossorigin href="./assets/hero3d-DAcuNPuw.js">
+  <link rel="modulepreload" crossorigin href="./assets/ctl2-BU2Wvdid.js">
+  <link rel="modulepreload" crossorigin href="./assets/gesture-C4YEWxzd.js">
+  <link rel="modulepreload" crossorigin href="./assets/lean-Cg2Krf2_.js">
+  <link rel="modulepreload" crossorigin href="./assets/items11view-CJg4Ai6a.js">
+  <link rel="modulepreload" crossorigin href="./assets/fightpad-CASmiJpb.js">
+  <link rel="modulepreload" crossorigin href="./assets/look-_oc2bloG.js">
+  <link rel="modulepreload" crossorigin href="./assets/tunables-FQBOdxae.js">
+  <link rel="modulepreload" crossorigin href="./assets/sim-DY6KKSwb.js">
+  <link rel="stylesheet" crossorigin href="./assets/main-CbF7nt3S.css">
 </head>
 <body>
 <div id="ld" role="status" aria-live="polite" aria-label="Loading">
@@ -631,7 +661,14 @@
 <script>
 /* LDLOGIC-START (tests/loadprog.test.ts evals this block; keep it free of DOM) */
 var LD = {
-  EXPECTED: 55897685, // bytes the first load moves: the BUILD rewrites this number from the real files (tools/mkstream.mjs firstLoadBytes), the map adds its own part (__splash.expect); this 21e6 is only the dev default. The bar never trusts it past 95%
+  EXPECTED: 21e6, // bytes the first load moves: the BUILD rewrites this number from the real files (tools/mkstream.mjs firstLoadBytes), the map adds its own part (__splash.expect); this 21e6 is only the dev default. The bar never trusts it past 95%
+  // perf-1 (David 2026-12-25: "it says out of 20 megabytes, but then it moves"): {file: bytes} of everything loaded before Play,
+  // written by the BUILD from the real files (tools/mkstream.mjs bootManifest, list: tools/bootlist.json). With it the total is
+  // known at the first paint and never changes, and only these files count. null = dev: the old estimate.
+  BOOT: {"assets/GLTFLoader-D8t6bDXj.js":191036,"assets/arenapad-p_i87hpX.js":2761,"assets/b-bag-CDndxAIu.png":14479,"assets/b-chat-CtpNRXjw.png":6105,"assets/b-cycle-eWuUkGWk.png":6067,"assets/b-pause-DhTzC_b9.png":4321,"assets/camctl-CB4s99SO.js":6612,"assets/camcut-ClJQy0MQ.js":125168,"assets/cityarena-D_m1JA0F.js":1407,"assets/f-fist-Te7RMAT6.png":9975,"assets/fredoka-latin-DOQG_Jwn.woff2":29704,"assets/hero3d-DAcuNPuw.js":10261,"assets/leanclip-C1bRbdl6.js":2488,"assets/look-_oc2bloG.js":25490,"assets/m-apple-CSFtVNaB.png":7504,"assets/m-bolt-DMRhieca.png":5855,"assets/m-bottle-Dcfl36Zj.png":6037,"assets/m-star-CLb5f0zW.png":8166,"assets/main-CbF7nt3S.css":9296,"assets/main-CRUrCOut.js":543721,"assets/mapkitview-BP1qRjph.js":282079,"assets/meshopt_decoder.module-CkuQsJa_.js":5941,"assets/navfight-BF5pfieH.js":81929,"assets/p-david--57_SNrK.png":27490,"assets/p-her-CVTxVhJM.png":24640,"assets/propmodels-D8qU9qWn.js":33397,"assets/realmoves-CMvuBAlH.js":9504,"assets/sun-Cg-IZHIE.png":4721,"assets/wind-DFOwMbkg.js":11189,"audio/CATALOG.json":4950,"audio/sfx/bottle_clink.mp3":7567,"audio/sfx/bottle_clink_2.mp3":8507,"audio/sfx/car_horn.mp3":15090,"audio/sfx/coin_single.mp3":8194,"audio/sfx/coins_several.mp3":10075,"audio/sfx/coins_several_2.mp3":4746,"audio/sfx/fall_thud.mp3":7567,"audio/sfx/footstep_pavement_1.mp3":3805,"audio/sfx/footstep_pavement_2.mp3":4119,"audio/sfx/footstep_pavement_3.mp3":3805,"audio/sfx/footstep_pavement_4.mp3":4119,"audio/sfx/gulp_2.mp3":8507,"audio/sfx/police_whistle.mp3":15090,"audio/ui/emote_pop_soft.mp3":1924,"audio/ui/ui_error.mp3":1924,"audio/ui/ui_tap.mp3":984,"corner/lut-night.png":29503,"manifest.webmanifest":269,"mapkit/atlas_cd4f44a8.jpg":17212,"mapkit/atlas_city.jpg":730229,"mapkit/atlas_land.jpg":202336,"mapkit/atlas_nature.webp":532816,"mapkit/cart_sheet.webp":142276,"mapkit/ground_nor.bin":2299604,"mapkit/page/contact.webp":255524,"mapkit/page/ground.webp":303440,"mapkit/page/ground4.webp":435150,"mapkit/page/ground_gloss.webp":302256,"mapkit/page/ground_wet.webp":298170,"mapkit/page/kerbdir.webp":7764,"mapkit/page/lawn.bin":262144,"mapkit/page/mask.webp":292108,"mapkit/page/noise.webp":421076,"mapkit/page/pave4.jpg":223561,"mapkit/page/place.webp":52278,"mapkit/page/sky_clear.jpg":149053,"mapkit/page/sky_golden.jpg":118376,"mapkit/page/sky_night.jpg":74431,"mapkit/page/skyb_clear.png":4259,"mapkit/page/skyb_golden.png":3940,"mapkit/page/skyb_night.png":3084,"mapkit/page/sunmask.webp":489256,"mapkit/page/trim.webp":1347258,"mapkit/tree2.jpg":38104,"models/cast/index.json":421,"models/city-kit-roads/Textures/colormap.png":11428,"models/city-kit-roads/dumpster.glb":24400,"models/items/beer.glb":64464,"models/items/index.json":298,"models/items/wine.glb":69656,"models/players/david.glb":3800628,"models/players/index.json":163,"models/players/moveclips.json":15631,"models/props/duck.glb":75484,"models/props/scooter-tripo.glb":218744,"models/trees/elm-1204-bright.glb":810552,"newcity-light/look2/lut-day.png":31955,"newcity-light/lut-day.png":31885,"newcity-light/lut-dusk.png":31199,"newcity-light/lut-night.png":29862,"newcity/art/ground/ground_scatter.json":31320,"newcity/mapicons.json":1588,"newcity/mapicons/beer.webp":42952,"newcity/mapicons/bench.webp":43938,"newcity/mapicons/bread.webp":40944,"newcity/mapicons/cash.webp":44076,"newcity/mapicons/cophat.webp":45852,"newcity/mapicons/cup.webp":40460,"newcity/mapicons/dumpster.webp":43242,"newcity/mapicons/hotdog.webp":43098,"newcity/mapicons/noodle.webp":48088,"newcity/mapicons/pin_gold.webp":37382,"newcity/mapicons/pizza.webp":43242,"newcity/mapicons/recycle.webp":36230,"newcity/mapicons/star.webp":33346,"mapkit/s/s.json":159358,"mapkit/s/core.bin.gz":1141193,"mapkit/s/g10.bin.gz":307400,"mapkit/s/g12.bin.gz":433635,"mapkit/s/g13.bin.gz":235768,"mapkit/s/g15.bin.gz":250771,"mapkit/s/m41.bin.gz":490645,"mapkit/s/m42.bin.gz":756621,"mapkit/s/m43.bin.gz":743415,"mapkit/s/t136.bin.gz":203124,"mapkit/s/t137.bin.gz":370769,"mapkit/s/t153.bin.gz":544,"mapkit/s/t154.bin.gz":238988},
+  total: function (boot) { var n = 0; for (var k in boot) n += boot[k]; return n; },
+  /** Bytes in hand: a listed file that has arrived (from the net or the cache) counts whole, one still coming counts its part. */
+  have: function (boot, got, part) { var n = 0; for (var k in boot) n += got[k] ? boot[k] : Math.min(part[k] || 0, boot[k]); return n; },
   STATUS: [[0, 'Waking the pigeons...'], [0.18, 'Warming the bench...'], [0.36, 'Finding loose change...'], [0.55, 'Counting bottle caps...'], [0.74, 'Dusting off the avenue...'], [0.92, 'Almost open for business...']],
   TIPS: [
     'Tip: the first sip of the day is the best one.', 'Pigeons remember who feeds them.', 'Cops don\'t like running.', 'Benches are free real estate.',
@@ -662,7 +699,8 @@ var LD = {
   var qs = location.search.match(/[?&]slowload(?:=(\d+))?/); // debug: ?slowload=30 holds the bar at 30% and never finishes
   var hold = qs ? Math.min(99, parseInt(qs[1] || '30', 10)) / 100 : 0;
   var st = { target: 0, shown: 0 }, done = false, doneAt = 0, bytes = 0, apart = 0, againT = 0, css0 = document.getElementById('ldcss'), seen = {}, t0 = performance.now(), last = t0, gone = false, failed = false, tipI = Math.floor(Math.random() * LD.TIPS.length), lastBytes = 0, lastMoveT = performance.now();
-  function addEntry(e) { if (/\/loading\//.test(e.name) || seen[e.name + e.startTime]) return; seen[e.name + e.startTime] = 1; bytes += e.encodedBodySize || e.decodedBodySize || e.transferSize || 0; }
+  var got = {}, part = {}, TOT = LD.BOOT ? LD.total(LD.BOOT) : 0, root = new URL('.', location.href).pathname;
+  function addEntry(e) { if (LD.BOOT) { try { var k = decodeURIComponent(new URL(e.name).pathname).slice(root.length); if (LD.BOOT[k] && !got[k]) { got[k] = 1; bytes = LD.have(LD.BOOT, got, part); } } catch (x) {} return; } if (/\/loading\//.test(e.name) || seen[e.name + e.startTime]) return; seen[e.name + e.startTime] = 1; bytes += e.encodedBodySize || e.decodedBodySize || e.transferSize || 0; }
   function scan() { try { var l = performance.getEntriesByType('resource'); for (var i = 0; i < l.length; i++) addEntry(l[i]); } catch (e) {} }
   try { new PerformanceObserver(function (l) { var a = l.getEntries(); for (var i = 0; i < a.length; i++) addEntry(a[i]); }).observe({ type: 'resource', buffered: true }); } catch (e) { setInterval(scan, 250); }
   function showTip() { tip.classList.add('hid'); setTimeout(function () { tipI = (tipI + 1) % LD.TIPS.length; tip.textContent = LD.TIPS[tipI]; tip.classList.remove('hid'); }, 350); }
@@ -683,7 +721,7 @@ var LD = {
     if (gone) return;
     var dt = (now - last) / 1000; last = now;
     var elapsed = (now - t0) / 1000;
-    var real = LD.target(bytes, LD.EXPECTED, done);
+    var real = LD.target(bytes, TOT || LD.EXPECTED, done);
     var input = hold ? Math.min(hold, real || hold) : real;
     if (window.__oneWait && !done) input = 0.8 * input + 0.15 * apart; // the Arena's part of the one load (src/onepage.ts)
     if (hold) input = hold; // held: the debug bar sits exactly there
@@ -694,8 +732,8 @@ var LD = {
     fill.style.transform = 'scaleX(' + p.toFixed(4) + ')';
     pig.style.transform = 'translate(' + Math.max(0, Math.min(p, 1) * bar.offsetWidth - 30).toFixed(1) + 'px,0)'; // his beak leads the gold line
     stat.textContent = failed ? stat.textContent : (p >= 0.999 ? 'Here we go!' : LD.status(p));
-    var tot = Math.max(LD.EXPECTED, bytes);
-    var shownBytes = hold ? hold * LD.EXPECTED : (p >= 0.999 ? tot : Math.min(bytes, tot * p));
+    var tot = TOT || Math.max(LD.EXPECTED, bytes);
+    var shownBytes = hold ? hold * tot : (p >= 0.999 ? tot : Math.min(bytes, tot * p));
     mbEl.textContent = LD.mb(shownBytes) + ' / ' + LD.mb(tot) + ' MB';
     if (elapsed > 20 && !done && !failed) { slow.classList.add('on'); }
     // v88.3: the error button comes only when the bytes have STOPPED (no new byte for 30 s) or after 5 minutes. On a phone connection the
@@ -718,6 +756,7 @@ var LD = {
     el.addEventListener('click', go, true); window.addEventListener('keydown', go, true);
   }
   function finish() { el.classList.add('out'); clearInterval(tipTimer); window.removeEventListener('resize', setVid); setTimeout(function () { gone = true; if (againT) return; if (vid) vid.pause(); if (el.parentNode) el.parentNode.removeChild(el); var c = document.getElementById('ldcss'); if (c) c.parentNode.removeChild(c); }, 650); }
+  mbEl.textContent = LD.mb(0) + ' / ' + LD.mb(TOT || LD.EXPECTED) + ' MB'; // the total is there at the first paint
   requestAnimationFrame(function (n) { last = n; requestAnimationFrame(frame); });
   // the Arena loads fast: once the game is up and idle, its page and scripts go into the HTTP cache (built site only)
   (function () {
@@ -735,6 +774,9 @@ var LD = {
     /** main.ts calls this once the title is built and the frame loop has been asked for; two frames later the splash can fade. */
     done: function (cb) { tapCb = cb || null; requestAnimationFrame(function () { requestAnimationFrame(function () { done = true; }); }); },
     part: function (p) { apart = Math.max(apart, p); },
+    /** A big file says how much of it is in so far (the map's core). */
+    partial: function (k, n) { if (LD.BOOT && !got[k] && n > (part[k] || 0)) { part[k] = n; bytes = LD.have(LD.BOOT, got, part); } },
+    get total() { return TOT || LD.EXPECTED; }, get loaded() { return mbEl.textContent; },
     /** The map loader knows its own download size (the streamed pack's core + the tiles round the spawn): add it to what the label and bar expect (v87, David L1591). */
     expect: function (n) { if (n > 0) LD.EXPECTED += n; },
     /** Arena tapped before it is up: this same screen again, the bar where it was, until it is (src/onepage.ts). */

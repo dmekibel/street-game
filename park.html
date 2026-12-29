@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Parkour park</title>
+<link rel="icon" href="data:,">
+<style>
+  :root { --sl: env(safe-area-inset-left); --sr: env(safe-area-inset-right); --sb: env(safe-area-inset-bottom); --st: env(safe-area-inset-top); }
+  html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #a8e0ff; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; font: 700 15px/1.2 system-ui, sans-serif; }
+  canvas { touch-action: none; }
+  body > canvas { position: fixed; left: 0; top: 0; }
+  #stick { position: fixed; left: calc(var(--sl) + 14px); bottom: calc(var(--sb) + 18px); width: 132px; height: 132px; border-radius: 50%; box-sizing: border-box; border: 6px solid #e2bf3a; background: #0004; z-index: 9; touch-action: none; }
+  #knob { position: absolute; left: 32px; top: 32px; width: 56px; height: 56px; border-radius: 50%; box-sizing: border-box; border: 3px solid #222; background: #fffa; pointer-events: none; }
+  .top { position: fixed; z-index: 20; top: calc(var(--st) + 10px); height: 52px; min-width: 84px; border: 0; border-radius: 16px; background: #000a; color: #fff; font: inherit; font-size: 17px; touch-action: none; }
+  #reset { left: calc(var(--sl) + 10px); }
+  #bars { right: calc(var(--sr) + 102px); }
+  #slow { right: calc(var(--sr) + 10px); }
+  #slow.on { background: #e2bf3a; color: #111; }
+  #flow { left: calc(var(--sl) + 102px); }
+  #flow.on { background: #e2bf3a; color: #111; }
+  #wallLen { left: calc(var(--sl) + 10px); top: calc(var(--st) + 68px); height: 40px; font-size: 14px; }
+  #pkName { position: fixed; z-index: 19; left: 50%; transform: translateX(-50%); top: calc(var(--st) + 72px); white-space: nowrap; padding: 7px 14px; border-radius: 14px; background: #fffc; color: #14632f; pointer-events: none; }
+  #pkName:empty { display: none; }
+  #pkName[data-q="clumsy"] { color: #8a5a00; }
+  #pkName[data-q="fall"] { color: #a3171b; }
+  #build { position: fixed; z-index: 19; left: 50%; transform: translateX(-50%); bottom: calc(var(--sb) + 2px); font-size: 10px; font-weight: 400; color: #0008; pointer-events: none; }
+  #loading { position: fixed; left: 0; right: 0; top: 45%; text-align: center; color: #123; }
+</style>
+<script>
+  // park-1: the shared body code reads its switches off the address: the hero's parkour clips (pk=d), the walk clips (move2), no dive clip
+  if (!/[?&]pk=d(&|$)/.test(location.search)) { const q = new URLSearchParams(location.search); q.set('pk', 'd'); q.set('move2', '1'); q.set('dive', '0'); history.replaceState(null, '', location.pathname + '?' + q); } // his ?v= stays
+</script>
+  <script type="module" crossorigin src="./assets/park-C0xyjG2G.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/GLTFLoader-D8t6bDXj.js">
+  <link rel="modulepreload" crossorigin href="./assets/camcut-ClJQy0MQ.js">
+  <link rel="modulepreload" crossorigin href="./assets/camctl-CB4s99SO.js">
+  <link rel="modulepreload" crossorigin href="./assets/navfight-BF5pfieH.js">
+  <link rel="modulepreload" crossorigin href="./assets/course-DQD6ZF62.js">
+  <link rel="modulepreload" crossorigin href="./assets/arenapad-p_i87hpX.js">
+</head>
+<body>
+  <button class="top" id="reset">Reset</button>
+  <button class="top" id="flow">Today</button>
+  <button class="top" id="bars">Bars</button>
+  <button class="top" id="wallLen">Wall: long</button>
+  <div id="pkName"></div>
+  <button class="top" id="slow">Slow</button>
+  <div id="loading">Loading...</div>
+  <div id="build"></div>
+  <div id="stick"><div id="knob"></div></div>
+</body>
+</html>
