@@ -25,39 +25,52 @@ html, body { background: #221826; }
 @keyframes cvm { from { left: 0; } to { left: calc(100% - 34px); } }
 @media (prefers-reduced-motion: reduce) { #cover .p { animation: none; left: calc(50% - 17px); } }
 </style>
-  <script type="module" crossorigin src="./assets/fightlab-YPQiuo3o.js"></script>
-  <link rel="modulepreload" crossorigin href="./assets/GLTFLoader-D8t6bDXj.js">
-  <link rel="modulepreload" crossorigin href="./assets/city-6QGwecuk.js">
-  <link rel="modulepreload" crossorigin href="./assets/camcut-ClJQy0MQ.js">
-  <link rel="modulepreload" crossorigin href="./assets/rules-ClwZDV3g.js">
-  <link rel="modulepreload" crossorigin href="./assets/camctl-CB4s99SO.js">
-  <link rel="modulepreload" crossorigin href="./assets/navfight-D9uP2NVU.js">
-  <link rel="modulepreload" crossorigin href="./assets/fight-u9oDPJ5_.js">
-  <link rel="modulepreload" crossorigin href="./assets/tunables-D6PJgppE.js">
+  <script type="module" crossorigin src="./assets/fightlab-7_4JA-uT.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/SkeletonUtils-BLfKvhX3.js">
+  <link rel="modulepreload" crossorigin href="./assets/camcut-DwnL6PiP.js">
+  <link rel="modulepreload" crossorigin href="./assets/camctl-DVZxPXdJ.js">
+  <link rel="modulepreload" crossorigin href="./assets/navfight-BNb_2Vuh.js">
+  <link rel="modulepreload" crossorigin href="./assets/city-BGX1ehUc.js">
+  <link rel="modulepreload" crossorigin href="./assets/rules-BcwkJqvk.js">
+  <link rel="modulepreload" crossorigin href="./assets/fight-CWi3S4FG.js">
+  <link rel="modulepreload" crossorigin href="./assets/tunables-CJsDLvLv.js">
   <link rel="modulepreload" crossorigin href="./assets/ctl2-BU2Wvdid.js">
   <link rel="modulepreload" crossorigin href="./assets/gesture-C4YEWxzd.js">
-  <link rel="modulepreload" crossorigin href="./assets/lean-OscYEta1.js">
-  <link rel="modulepreload" crossorigin href="./assets/sim-Bl8T_IWd.js">
-  <link rel="modulepreload" crossorigin href="./assets/SkeletonUtils-BCVmgslc.js">
-  <link rel="modulepreload" crossorigin href="./assets/items11view-LU_aEpGo.js">
-  <link rel="modulepreload" crossorigin href="./assets/realmoves-n1QY5Zei.js">
-  <link rel="modulepreload" crossorigin href="./assets/labbody-C0w-Bhao.js">
+  <link rel="modulepreload" crossorigin href="./assets/lean-DWrZTZ1f.js">
+  <link rel="modulepreload" crossorigin href="./assets/sim-D7Mx6iU_.js">
+  <link rel="modulepreload" crossorigin href="./assets/items11view-Dt6pFAmp.js">
+  <link rel="modulepreload" crossorigin href="./assets/realmoves-Pad1EZay.js">
+  <link rel="modulepreload" crossorigin href="./assets/labbody-B_HY-EeD.js">
+  <link rel="modulepreload" crossorigin href="./assets/weaponflick-CC5YGwvG.js">
+  <link rel="modulepreload" crossorigin href="./assets/fightpad-V_aznRhZ.js">
   <link rel="modulepreload" crossorigin href="./assets/viewsize-N7h5vb3l.js">
   <link rel="modulepreload" crossorigin href="./assets/view-Y34IlyUk.js">
-  <link rel="modulepreload" crossorigin href="./assets/fightpad-CASmiJpb.js">
-  <link rel="modulepreload" crossorigin href="./assets/state-C69s9Sx-.js">
   <link rel="modulepreload" crossorigin href="./assets/stickvec-D33929IB.js">
-  <link rel="modulepreload" crossorigin href="./assets/leanclip-DlFVxhOP.js">
-  <link rel="modulepreload" crossorigin href="./assets/stage-BrQyRXJ5.js">
-  <link rel="modulepreload" crossorigin href="./assets/lampmodel-BXa5fa52.js">
-  <link rel="modulepreload" crossorigin href="./assets/pad-BzitMJsY.js">
-  <link rel="modulepreload" crossorigin href="./assets/common-B00Q4dKx.js">
-  <link rel="modulepreload" crossorigin href="./assets/splitstick-ClHjC6lp.js">
-  <link rel="modulepreload" crossorigin href="./assets/hud-D_z8sEOO.js">
+  <link rel="modulepreload" crossorigin href="./assets/state-D6jqZxsw.js">
+  <link rel="modulepreload" crossorigin href="./assets/leanclip-Rkskmc27.js">
+  <link rel="modulepreload" crossorigin href="./assets/stage-8E5gDtUo.js">
+  <link rel="modulepreload" crossorigin href="./assets/lampmodel-B_vKp18c.js">
+  <link rel="modulepreload" crossorigin href="./assets/street-OeAgLEc-.js">
+  <link rel="modulepreload" crossorigin href="./assets/pad-C4v1gBR3.js">
+  <link rel="modulepreload" crossorigin href="./assets/common-jgsidoUK.js">
+  <link rel="modulepreload" crossorigin href="./assets/splitstick-CbojkiSj.js">
+  <link rel="modulepreload" crossorigin href="./assets/hud-3ihlg4QJ.js">
 </head>
 <body>
 <div id="cover"><div>Arena</div><div class="w"><div class="p"></div><div class="l"></div></div><div class="e">The arena did not load.<br><a href="./">Back to the game</a></div></div>
 <!-- Fight Lab (2026-11-28): the arena game mode for building and tuning the fights. Phase B links it from the title
      menu's Arena button (main.ts showStart) and from ?lab=fight. -->
+<!-- Resolve the shortcut before the Arena and the map take their module-level settings. -->
+<script>
+{
+  const url = new URL(location.href), q = url.searchParams;
+  if (q.get('arena') === 'city' && q.get('street') === '1') {
+    const options = { scheme: 'SP', notut: 1, menu3: 0, mapswap: 0, setup: '1v1', ai: 'easy',
+      city: 'new', all: 1, look2: 1, hero: 'new', look: 'rain' };
+    for (const [k, v] of Object.entries(options)) if (!q.has(k)) q.set(k, v);
+    history.replaceState(history.state, '', url);
+  }
+}
+</script>
 </body>
 </html>

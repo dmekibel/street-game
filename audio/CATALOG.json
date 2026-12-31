@@ -2072,6 +2072,13 @@
       "note": "lab danger_A3 (Dead Man take 3): its build plays once, then four bars (loopStart..loopEnd) loop with an evened, crossfaded seam (audio/make_loops.py); volume matches mood_tension's loudness; replaces mood_tension",
       "source": "ElevenLabs Eleven Music (music_v2_5), David's Creator plan; music lab take picked by David (ledger 2026-11-28 round 2)",
       "licence": "Eleven Music terms: Creator = online/offline commercial use except film/TV/radio/Studio Games; an Indie Game (<$500k revenue) is allowed; no attribution required"
-    }
+    },
+    {"id": "footstep_wet_1", "file": "sfx/footstep_wet_1.mp3", "length": 0.3, "loop": false, "category": "sfx", "source": "ElevenLabs Sound Effects (eleven_text_to_sound_v2), David's Creator plan", "licence": "ElevenLabs paid-plan output, commercial use allowed", "volume": 0.7, "tags": ["rain"]},
+    {"id": "footstep_wet_2", "file": "sfx/footstep_wet_2.mp3", "length": 0.3, "loop": false, "category": "sfx", "source": "ElevenLabs Sound Effects (eleven_text_to_sound_v2), David's Creator plan", "licence": "ElevenLabs paid-plan output, commercial use allowed", "volume": 0.7, "tags": ["rain"]},
+    {"id": "footstep_wet_3", "file": "sfx/footstep_wet_3.mp3", "length": 0.3, "loop": false, "category": "sfx", "source": "ElevenLabs Sound Effects (eleven_text_to_sound_v2), David's Creator plan", "licence": "ElevenLabs paid-plan output, commercial use allowed", "volume": 0.7, "tags": ["rain"]},
+    {"id": "footstep_wet_4", "file": "sfx/footstep_wet_4.mp3", "length": 0.33, "loop": false, "category": "sfx", "source": "ElevenLabs Sound Effects (eleven_text_to_sound_v2), David's Creator plan", "licence": "ElevenLabs paid-plan output, commercial use allowed", "volume": 0.7, "tags": ["rain"]},
+    {"id": "puddle_step_1", "file": "sfx/puddle_step_1.mp3", "length": 0.55, "loop": false, "category": "sfx", "source": "ElevenLabs Sound Effects (eleven_text_to_sound_v2), David's Creator plan", "licence": "ElevenLabs paid-plan output, commercial use allowed", "volume": 0.7, "tags": ["rain"]},
+    {"id": "puddle_step_2", "file": "sfx/puddle_step_2.mp3", "length": 0.55, "loop": false, "category": "sfx", "source": "ElevenLabs Sound Effects (eleven_text_to_sound_v2), David's Creator plan", "licence": "ElevenLabs paid-plan output, commercial use allowed", "volume": 0.7, "tags": ["rain"]},
+    {"id": "thunder_far", "file": "sfx/thunder_far.mp3", "length": 7, "loop": false, "category": "sfx", "source": "ElevenLabs Sound Effects (eleven_text_to_sound_v2), David's Creator plan", "licence": "ElevenLabs paid-plan output, commercial use allowed", "volume": 0.8, "tags": ["rain"]}
   ]
 }
